@@ -1,4 +1,4 @@
-const CACHE_NAME = 'darshan-dossier-v4';
+const CACHE_NAME = 'darshan-dossier-v5';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',

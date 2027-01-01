@@ -217,37 +217,240 @@
      2. Projects Grid + Interactive Case-Study Bottom Sheet
   ------------------------------------------------------------------------ */
   let currentFilter = 'ALL';
+  const PROJECT_ARTWORKS = {
+    'PRJ-01':
+      '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
+      '<rect x="18" y="20" width="90" height="70" rx="6" fill="#151816" stroke="rgba(235,232,224,0.22)"/>' +
+      '<path d="M18 39H108" stroke="rgba(235,232,224,0.16)"/>' +
+      '<rect x="28" y="27" width="38" height="5" rx="2" fill="#E89E3C"/>' +
+      '<rect x="28" y="49" width="58" height="4" rx="2" fill="rgba(235,232,224,0.28)"/>' +
+      '<rect x="28" y="61" width="46" height="4" rx="2" fill="rgba(235,232,224,0.18)"/>' +
+      '<rect x="28" y="73" width="52" height="4" rx="2" fill="rgba(235,232,224,0.18)"/>' +
+      '<rect x="135" y="28" width="90" height="54" rx="6" fill="#151816" stroke="#E89E3C" stroke-opacity="0.72"/>' +
+      '<path d="M135 46H225" stroke="#E89E3C" stroke-opacity="0.3"/>' +
+      '<rect x="145" y="35" width="34" height="5" rx="2" fill="#EBE8E0"/>' +
+      '<rect x="145" y="55" width="60" height="4" rx="2" fill="rgba(235,232,224,0.3)"/>' +
+      '<rect x="145" y="67" width="40" height="4" rx="2" fill="#E89E3C" fill-opacity="0.65"/>' +
+      '<rect x="252" y="20" width="90" height="70" rx="6" fill="#151816" stroke="rgba(235,232,224,0.22)"/>' +
+      '<path d="M252 39H342" stroke="rgba(235,232,224,0.16)"/>' +
+      '<rect x="262" y="27" width="40" height="5" rx="2" fill="#EBE8E0" fill-opacity="0.75"/>' +
+      '<rect x="262" y="49" width="54" height="4" rx="2" fill="rgba(235,232,224,0.25)"/>' +
+      '<rect x="262" y="61" width="62" height="4" rx="2" fill="rgba(235,232,224,0.18)"/>' +
+      '<rect x="262" y="73" width="36" height="4" rx="2" fill="rgba(235,232,224,0.18)"/>' +
+      '<path d="M108 55H135M225 55H252" stroke="#E89E3C" stroke-width="1.5" stroke-dasharray="3 3"/>' +
+      '<circle cx="108" cy="55" r="3" fill="#E89E3C"/><circle cx="252" cy="55" r="3" fill="#E89E3C"/>' +
+      '</svg>',
+    'PRJ-02':
+      '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
+      '<circle cx="62" cy="55" r="22" fill="#151816" stroke="rgba(235,232,224,0.24)"/>' +
+      '<circle cx="62" cy="55" r="6" fill="#EBE8E0"/>' +
+      '<circle cx="180" cy="55" r="28" fill="#151816" stroke="#E89E3C" stroke-width="1.5"/>' +
+      '<circle cx="180" cy="55" r="9" fill="#E89E3C"/>' +
+      '<circle cx="298" cy="55" r="22" fill="#151816" stroke="rgba(235,232,224,0.24)"/>' +
+      '<circle cx="298" cy="55" r="6" fill="#EBE8E0"/>' +
+      '<path d="M84 55H152M208 55H276" stroke="#E89E3C" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+      '<rect x="100" y="25" width="44" height="16" rx="5" fill="#1C201D" stroke="rgba(235,232,224,0.22)"/>' +
+      '<rect x="108" y="31" width="26" height="3.5" rx="1.5" fill="#EBE8E0" fill-opacity="0.65"/>' +
+      '<rect x="216" y="69" width="44" height="16" rx="5" fill="#1C201D" stroke="#E89E3C" stroke-opacity="0.7"/>' +
+      '<rect x="224" y="75" width="28" height="3.5" rx="1.5" fill="#E89E3C"/>' +
+      '<circle cx="180" cy="55" r="40" stroke="#E89E3C" stroke-opacity="0.14"/>' +
+      '</svg>',
+    'PRJ-03':
+      '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
+      '<path d="M26 84C90 84 115 24 185 24C255 24 275 82 334 70" stroke="rgba(235,232,224,0.28)" stroke-width="2" stroke-dasharray="6 6"/>' +
+      '<path d="M26 84C90 84 115 24 185 24C208 24 226 36 242 50" stroke="#E89E3C" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<g transform="translate(242,50) rotate(36)">' +
+      '<rect x="-16" y="-9" width="32" height="18" rx="4" fill="#1C201D" stroke="#E89E3C" stroke-width="1.5"/>' +
+      '<path d="M12 0L4 -4V4L12 0Z" fill="#E89E3C"/>' +
+      '<rect x="-12" y="-12" width="8" height="3" rx="1" fill="#EBE8E0"/>' +
+      '<rect x="-12" y="9" width="8" height="3" rx="1" fill="#EBE8E0"/>' +
+      '<rect x="5" y="-12" width="8" height="3" rx="1" fill="#EBE8E0" transform="rotate(-18 9 -10.5)"/>' +
+      '<rect x="5" y="9" width="8" height="3" rx="1" fill="#EBE8E0" transform="rotate(-18 9 10.5)"/>' +
+      '</g>' +
+      '<circle cx="26" cy="84" r="3.5" fill="#3DDC84"/>' +
+      '<circle cx="334" cy="70" r="3.5" stroke="#EBE8E0" stroke-opacity="0.45" stroke-width="1.5"/>' +
+      '</svg>',
+    'PRJ-04':
+      '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
+      '<rect x="44" y="20" width="46" height="70" rx="8" fill="#151816" stroke="rgba(235,232,224,0.28)"/>' +
+      '<rect x="54" y="32" width="26" height="4" rx="2" fill="#EBE8E0" fill-opacity="0.6"/>' +
+      '<rect x="54" y="42" width="20" height="4" rx="2" fill="#E89E3C"/>' +
+      '<rect x="61" y="79" width="12" height="2.5" rx="1.2" fill="rgba(235,232,224,0.35)"/>' +
+      '<path d="M96 55H246" stroke="#E89E3C" stroke-width="1.6" stroke-dasharray="5 5"/>' +
+      '<rect x="148" y="40" width="60" height="30" rx="6" fill="#1C201D" stroke="#E89E3C" stroke-opacity="0.7"/>' +
+      '<path d="M164 55L172 49V61L164 55ZM192 55L184 49V61L192 55Z" fill="#E89E3C" fill-opacity="0.9"/>' +
+      '<circle cx="288" cy="55" r="24" fill="#26A5E4"/>' +
+      '<path d="M299.5 45.2L295.4 64.6C295.1 66 294.3 66.3 293.1 65.7L286.8 61L283.8 64C283.5 64.3 283.2 64.6 282.5 64.6L283 58.2L294.6 47.6C295.1 47.1 294.5 46.9 293.8 47.4L279.4 56.4L273.2 54.5C271.9 54.1 271.9 53.2 273.5 52.5L297.7 43.2C298.8 42.8 299.8 43.5 299.5 45.2Z" fill="#FFFFFF"/>' +
+      '</svg>',
+    'PRJ-05':
+      '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
+      '<path d="M98 84H162V74H137V60L154 26H106L123 60V74H98V84Z" fill="#151816" stroke="#E89E3C" stroke-width="1.6"/>' +
+      '<path d="M106 26H154M130 60V74" stroke="rgba(235,232,224,0.28)" stroke-dasharray="3 3"/>' +
+      '<path d="M72 26V84M68 26H76M68 84H76" stroke="rgba(235,232,224,0.25)"/>' +
+      '<rect x="218" y="28" width="66" height="54" rx="14" fill="#151816" stroke="rgba(235,232,224,0.32)" stroke-width="1.4"/>' +
+      '<circle cx="235" cy="55" r="7" fill="#0C0E0D" stroke="#E89E3C" stroke-width="1.6"/>' +
+      '<rect x="250" y="47" width="22" height="4" rx="2" fill="#E89E3C"/>' +
+      '<rect x="250" y="57" width="16" height="4" rx="2" fill="rgba(235,232,224,0.35)"/>' +
+      '<circle cx="218" cy="55" r="14" stroke="#E89E3C" stroke-opacity="0.35" stroke-dasharray="3 3"/>' +
+      '</svg>',
+    'PRJ-06':
+      '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
+      '<rect x="132" y="13" width="96" height="84" rx="8" fill="#151816" stroke="rgba(235,232,224,0.2)"/>' +
+      '<rect x="144" y="24" width="22" height="22" rx="2" stroke="#EBE8E0" stroke-width="2.2"/>' +
+      '<rect x="150" y="30" width="10" height="10" fill="#EBE8E0"/>' +
+      '<rect x="194" y="24" width="22" height="22" rx="2" stroke="#EBE8E0" stroke-width="2.2"/>' +
+      '<rect x="200" y="30" width="10" height="10" fill="#EBE8E0"/>' +
+      '<rect x="144" y="64" width="22" height="22" rx="2" stroke="#EBE8E0" stroke-width="2.2"/>' +
+      '<rect x="150" y="70" width="10" height="10" fill="#EBE8E0"/>' +
+      '<rect x="176" y="30" width="8" height="8" fill="rgba(235,232,224,0.45)"/>' +
+      '<rect x="176" y="48" width="8" height="8" fill="#E89E3C"/>' +
+      '<rect x="194" y="56" width="8" height="8" fill="rgba(235,232,224,0.45)"/>' +
+      '<rect x="208" y="68" width="8" height="8" fill="#EBE8E0"/>' +
+      '<rect x="186" y="76" width="12" height="8" fill="rgba(235,232,224,0.4)"/>' +
+      '<path d="M120 55H240" stroke="#E89E3C" stroke-width="1.8"/>' +
+      '<path d="M124 22V12H134M236 22V12H226M124 88V98H134M236 88V98H226" stroke="#E89E3C" stroke-opacity="0.7" stroke-width="1.5"/>' +
+      '</svg>',
+  };
+
   let activeCaseProject = null;
+  let activeCaseIndex = 0;
 
   function openCaseStudy(proj) {
-    activeCaseProject = proj;
-    $('#case-meta').textContent = `${proj.id} · ${proj.categoryLabel} · ${proj.status}`;
-    $('#case-title').textContent = proj.title;
-    $('#case-summary').textContent = proj.summary;
-    $('#case-problem').textContent = proj.problem;
-    $('#case-how').textContent = proj.howItWorks;
+    const idx = cfg.projects.findIndex((p) => p.id === proj.id);
+    activeCaseIndex = idx >= 0 ? idx : 0;
+    activeCaseProject = cfg.projects[activeCaseIndex];
+
+    const sheet = $('#case-sheet');
+    const backdrop = $('#case-backdrop');
+    sheet.style.transform = '';
+    backdrop.style.background = '';
+    sheet.classList.remove('is-dragging', 'is-snapping');
+
+    $('#case-meta').textContent = `${activeCaseProject.id} · ${activeCaseProject.categoryLabel} · ${activeCaseProject.status}`;
+    $('#case-title').textContent = activeCaseProject.title;
+    $('#case-summary').textContent = activeCaseProject.summary;
+    $('#case-problem').textContent = activeCaseProject.problem;
+    $('#case-how').textContent = activeCaseProject.howItWorks;
+
+    const cover = $('#case-cover');
+    cover.innerHTML = PROJECT_ARTWORKS[activeCaseProject.id] || '';
 
     const tagBox = $('#case-tags');
     tagBox.textContent = '';
-    proj.tags.forEach((t) => tagBox.appendChild(el('span', 'topic-tag mono', t)));
+    activeCaseProject.tags.forEach((t) => tagBox.appendChild(el('span', 'topic-tag mono', t)));
 
     const learnList = $('#case-learnings');
     learnList.textContent = '';
-    (proj.learnings || []).forEach((l) => learnList.appendChild(el('li', '', l)));
+    (activeCaseProject.learnings || []).forEach((l) => learnList.appendChild(el('li', '', l)));
 
     const openLink = $('#case-open-link');
-    openLink.href = proj.url;
-    openLink.textContent = `Open on ${proj.cta} ↗`;
+    openLink.href = activeCaseProject.url;
+    openLink.textContent = `Open on ${activeCaseProject.cta} ↗`;
 
-    $('#case-backdrop').hidden = false;
+    const countEl = $('#case-count');
+    if (countEl) {
+      countEl.textContent = `${String(activeCaseIndex + 1).padStart(2, '0')} / ${String(cfg.projects.length).padStart(2, '0')}`;
+    }
+
+    const bodyEl = $('#case-body');
+    if (bodyEl) bodyEl.scrollTop = 0;
+
+    backdrop.hidden = false;
     document.body.style.overflow = 'hidden';
     safeVibrate(10);
   }
 
+  function stepCaseStudy(delta) {
+    if (!cfg.projects.length) return;
+    const nextIdx = (activeCaseIndex + delta + cfg.projects.length) % cfg.projects.length;
+    openCaseStudy(cfg.projects[nextIdx]);
+  }
+
   function closeCaseStudy() {
-    $('#case-backdrop').hidden = true;
+    const sheet = $('#case-sheet');
+    const backdrop = $('#case-backdrop');
+    sheet.classList.remove('is-dragging', 'is-snapping');
+    sheet.style.transform = '';
+    backdrop.style.background = '';
+    backdrop.hidden = true;
     document.body.style.overflow = '';
     activeCaseProject = null;
+  }
+
+  function setupCaseSwipe() {
+    const sheet = $('#case-sheet');
+    const backdrop = $('#case-backdrop');
+    const body = $('#case-body');
+    const grabber = $('#sheet-grabber-zone');
+    const head = $('.case-head', sheet);
+    if (!sheet || !backdrop) return;
+
+    let dragging = false;
+    let startY = 0;
+    let startTime = 0;
+    let currentY = 0;
+
+    function canStartDrag(target) {
+      if (window.innerWidth >= 680) return false;
+      if (grabber && grabber.contains(target)) return true;
+      if (head && head.contains(target) && !target.closest('button')) return true;
+      if (body && body.contains(target) && body.scrollTop <= 0) return true;
+      return false;
+    }
+
+    sheet.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1 || backdrop.hidden) return;
+      if (!canStartDrag(e.target)) return;
+      startY = e.touches[0].clientY;
+      startTime = Date.now();
+      currentY = 0;
+      dragging = true;
+    }, { passive: true });
+
+    sheet.addEventListener('touchmove', (e) => {
+      if (!dragging) return;
+      const dy = e.touches[0].clientY - startY;
+      if (dy <= 0) {
+        if (body && body.contains(e.target)) {
+          dragging = false;
+          sheet.classList.remove('is-dragging');
+          sheet.style.transform = '';
+          backdrop.style.background = '';
+        }
+        return;
+      }
+      currentY = dy;
+      sheet.classList.remove('is-snapping');
+      sheet.classList.add('is-dragging');
+      backdrop.classList.add('is-dragging');
+      sheet.style.transform = `translateY(${dy}px)`;
+      const fade = Math.max(0.15, 0.76 * (1 - dy / 380));
+      backdrop.style.background = `rgba(8, 10, 9, ${fade.toFixed(2)})`;
+    }, { passive: true });
+
+    function finishDrag() {
+      if (!dragging) return;
+      dragging = false;
+      backdrop.classList.remove('is-dragging');
+      sheet.classList.remove('is-dragging');
+      const elapsed = Math.max(1, Date.now() - startTime);
+      const velocity = currentY / elapsed;
+      if (currentY > 96 || (currentY > 45 && velocity > 0.55)) {
+        sheet.classList.add('is-snapping');
+        sheet.style.transform = 'translateY(105%)';
+        backdrop.style.background = 'rgba(8, 10, 9, 0)';
+        setTimeout(closeCaseStudy, 220);
+      } else {
+        sheet.classList.add('is-snapping');
+        sheet.style.transform = '';
+        backdrop.style.background = '';
+        setTimeout(() => sheet.classList.remove('is-snapping'), 290);
+      }
+      currentY = 0;
+    }
+
+    sheet.addEventListener('touchend', finishDrag, { passive: true });
+    sheet.addEventListener('touchcancel', finishDrag, { passive: true });
   }
 
   function hydrateProjects() {
@@ -258,18 +461,23 @@
       return item.category.toUpperCase() === currentFilter;
     });
 
-    filtered.forEach((item) => {
+    filtered.forEach((item, idx) => {
       const card = el('article', 'archive-card archive-card--interactive');
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
       card.id = `project-card-${item.id.toLowerCase()}`;
       card.setAttribute('aria-label', `Open case study for ${item.title}`);
+      card.style.setProperty('--rd', `${idx * 55}ms`);
+
+      const cover = el('div', 'project-cover');
+      cover.innerHTML = PROJECT_ARTWORKS[item.id] || '';
 
       const body = el('div');
       const top = el('div', 'archive-top mono');
       top.appendChild(el('span', '', `${item.id} · ${item.categoryLabel}`));
       top.appendChild(el('span', 'archive-status', item.status));
 
+      body.appendChild(cover);
       body.appendChild(top);
       body.appendChild(el('h3', 'archive-title', item.title));
       body.appendChild(el('p', 'archive-summary', item.summary));
@@ -424,9 +632,33 @@
     }
   }
 
-  function toggleTheme() {
+  function toggleTheme(originEl) {
     const current = document.documentElement.dataset.theme || 'ops';
-    applyTheme(current === 'ops' ? 'paper' : 'ops', true);
+    const next = current === 'ops' ? 'paper' : 'ops';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!document.startViewTransition || reduced) {
+      applyTheme(next, true);
+      return;
+    }
+
+    const trigger = originEl && originEl.getBoundingClientRect ? originEl : $('#theme-toggle');
+    const rect = trigger ? trigger.getBoundingClientRect() : null;
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth * 0.85;
+    const y = rect ? rect.top + rect.height / 2 : 30;
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const root = document.documentElement;
+    root.style.setProperty('--tx', `${Math.round(x)}px`);
+    root.style.setProperty('--ty', `${Math.round(y)}px`);
+    root.style.setProperty('--tr', `${Math.ceil(maxRadius)}px`);
+
+    document.startViewTransition(() => {
+      applyTheme(next, true);
+    });
   }
 
   function updateHudMetrics() {
@@ -479,11 +711,33 @@
     $('#scroll-rail-fill').style.width = `${pct.toFixed(1)}%`;
   }
 
+  function positionDockIndicator(activeItem) {
+    const indicator = $('#dock-indicator');
+    const dock = $('#dock');
+    const target = activeItem || $('.dock-item.is-active');
+    if (!indicator || !dock || !target) return;
+    const dockRect = dock.getBoundingClientRect();
+    const itemRect = target.getBoundingClientRect();
+    const x = itemRect.left - dockRect.left - 6;
+    indicator.style.width = `${itemRect.width}px`;
+    indicator.style.transform = `translateX(${x}px)`;
+  }
+
   function setupScrollSpy() {
     const dockItems = $$('.dock-item');
     const sections = dockItems
       .map((item) => document.getElementById(item.dataset.section))
       .filter(Boolean);
+
+    dockItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        dockItems.forEach((d) => d.classList.toggle('is-active', d === item));
+        positionDockIndicator(item);
+        safeVibrate(8);
+      });
+    });
+
+    requestAnimationFrame(() => positionDockIndicator());
 
     if (!('IntersectionObserver' in window) || sections.length === 0) return;
 
@@ -494,13 +748,52 @@
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (!visible) return;
         dockItems.forEach((d) => {
-          d.classList.toggle('is-active', d.dataset.section === visible.target.id);
+          const active = d.dataset.section === visible.target.id;
+          d.classList.toggle('is-active', active);
+          if (active) positionDockIndicator(d);
         });
       },
       { rootMargin: '-25% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
     );
 
     sections.forEach((s) => io.observe(s));
+  }
+
+  let revealObserver = null;
+  function setupScrollReveals(root = document) {
+    const targets = $$(
+      '.track-row, .archive-card, .intel-card, .venture-card, .beyond-bar, .social-card, .workbench, .terminal-chassis, .prism-frame, .note-card',
+      root
+    );
+    if (!targets.length) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
+      targets.forEach((elItem) => elItem.classList.add('is-in'));
+      return;
+    }
+
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }
+      );
+    }
+
+    targets.forEach((node, i) => {
+      if (node.classList.contains('is-in')) return;
+      if (!node.style.getPropertyValue('--rd')) {
+        node.style.setProperty('--rd', `${Math.min(i % 4, 3) * 55}ms`);
+      }
+      node.classList.add('reveal');
+      revealObserver.observe(node);
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -837,7 +1130,7 @@
       { label: 'Send Email to Darshan', tag: 'MAIL', action: () => { window.location.href = `mailto:${cfg.identity.email}`; } },
       { label: `Copy Email (${cfg.identity.email})`, tag: 'COPY', action: () => copyText(cfg.identity.email, 'Email') },
       { label: 'Copy Telegram @zyreb', tag: 'COPY', action: () => copyText('@zyreb', 'Telegram') },
-      { label: 'Copy GitHub @gitxdarshann', tag: 'COPY', action: () => copyText('@gitxdarshann', 'GitHub') },
+      { label: 'Copy GitHub @gitxdarshan', tag: 'COPY', action: () => copyText('@gitxdarshan', 'GitHub') },
       { label: 'Toggle Night Ops / Paper Theme', tag: 'THEME', action: toggleTheme },
       { label: 'Toggle Viewport Inspector HUD', tag: 'HUD', action: toggleInspector },
     ];
@@ -931,6 +1224,8 @@
     updateHudMetrics();
     updateScrollRail();
     setupScrollSpy();
+    setupScrollReveals();
+    setupCaseSwipe();
     updateCodec();
     updateEntropy();
     updateCaesar();
@@ -941,10 +1236,13 @@
     window.addEventListener('resize', () => {
       updateHudMetrics();
       updateScrollRail();
+      positionDockIndicator();
     });
 
     // Case study sheet events
     $('#case-close').addEventListener('click', closeCaseStudy);
+    $('#case-prev-btn').addEventListener('click', () => stepCaseStudy(-1));
+    $('#case-next-btn').addEventListener('click', () => stepCaseStudy(1));
     $('#case-backdrop').addEventListener('click', (e) => {
       if (e.target.id === 'case-backdrop') closeCaseStudy();
     });
@@ -954,7 +1252,7 @@
       copyText(summary, 'Project summary');
     });
 
-    $('#theme-toggle').addEventListener('click', toggleTheme);
+    $('#theme-toggle').addEventListener('click', (e) => toggleTheme(e.currentTarget));
     $('#inspect-toggle').addEventListener('click', toggleInspector);
     $('#palette-open').addEventListener('click', openPalette);
     $('#palette-close').addEventListener('click', closePalette);
@@ -971,6 +1269,9 @@
       } else if (e.key === 'Escape') {
         if (!$('#case-backdrop').hidden) closeCaseStudy();
         else if (!$('#palette-backdrop').hidden) closePalette();
+      } else if (!$('#case-backdrop').hidden) {
+        if (e.key === 'ArrowRight') stepCaseStudy(1);
+        else if (e.key === 'ArrowLeft') stepCaseStudy(-1);
       }
     });
 
@@ -1073,6 +1374,7 @@
         currentFilter = btn.dataset.filter;
         $$('.filter-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
         hydrateProjects();
+        setupScrollReveals($('#projects-grid'));
         safeVibrate(8);
       });
     });

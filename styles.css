@@ -2051,7 +2051,23 @@ body.is-inspecting .inspector-overlay {
   box-shadow: var(--shadow-dock);
 }
 
+.dock-indicator {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  height: calc(100% - 12px);
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), width 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+}
+
 .dock-item {
+  position: relative;
+  z-index: 1;
   min-height: 48px;
   border-radius: var(--radius-pill);
   display: flex;
@@ -2062,7 +2078,7 @@ body.is-inspecting .inspector-overlay {
   color: var(--ink-muted);
   font-size: 9px;
   letter-spacing: 0.08em;
-  transition: background-color 0.2s var(--ease-out), color 0.2s ease, transform 0.12s ease;
+  transition: color 0.22s ease, transform 0.12s ease;
 }
 
 .dock-item:active {
@@ -2070,7 +2086,6 @@ body.is-inspecting .inspector-overlay {
 }
 
 .dock-item.is-active {
-  background: var(--accent);
   color: var(--accent-ink);
   font-weight: 700;
 }
@@ -2421,4 +2436,177 @@ body.is-inspecting .inspector-overlay {
     flex-wrap: wrap;
     row-gap: 8px;
   }
+}
+
+/* ==========================================================================
+   CIRCULAR OPS <-> PAPER THEME WIPE (View Transitions API)
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: themeCircleReveal 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes themeCircleReveal {
+  from {
+    clip-path: circle(0px at var(--tx, 85%) var(--ty, 30px));
+  }
+  to {
+    clip-path: circle(var(--tr, 150vmax) at var(--tx, 85%) var(--ty, 30px));
+  }
+}
+
+/* ==========================================================================
+   SCROLL-TRIGGERED STAGGER REVEALS (GPU-only transform + opacity)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s var(--ease-out) var(--rd, 0ms), transform 0.55s var(--ease-out) var(--rd, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   MINIMAL CUSTOM VISUAL HEADERS ON PROJECT CARDS & CASE STUDY SHEET
+   ========================================================================== */
+.project-cover {
+  position: relative;
+  height: 96px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  background: #0c0e0d;
+  overflow: hidden;
+  margin-bottom: 16px;
+  display: grid;
+  place-items: center;
+}
+
+html[data-theme='paper'] .project-cover {
+  background: #1a1d1b;
+  border-color: rgba(20, 22, 20, 0.16);
+}
+
+.project-cover svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.archive-card:hover .project-cover svg {
+  transform: scale(1.045);
+}
+
+.case-cover {
+  height: 120px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  background: #0c0e0d;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+html[data-theme='paper'] .case-cover {
+  background: #1a1d1b;
+}
+
+.case-cover svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   SWIPE-DOWN GRABBER ZONE & CASE-STUDY PREV / NEXT PAGER
+   ========================================================================== */
+.sheet-grabber-zone {
+  padding: 10px 0 4px;
+  cursor: grab;
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.sheet-grabber-zone .sheet-grabber {
+  margin: 0 auto;
+}
+
+@media (min-width: 680px) {
+  .sheet-grabber-zone {
+    display: none;
+  }
+}
+
+.case-sheet.is-dragging {
+  transition: none !important;
+  animation: none !important;
+}
+
+.case-sheet.is-snapping {
+  transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+  animation: none !important;
+}
+
+.case-backdrop.is-dragging {
+  transition: none !important;
+}
+
+.case-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.pager-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
+}
+
+.pager-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pager-btn:active {
+  transform: scale(0.95);
+}
+
+.pager-count {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
 }
