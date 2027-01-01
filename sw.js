@@ -1,4 +1,4 @@
-const CACHE_NAME = 'darshan-dossier-v10';
+const CACHE_NAME = 'darshan-dossier-v11';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
@@ -8,7 +8,6 @@ const PRECACHE_ASSETS = [
   '/app.js',
   '/manifest.json',
   '/assets/avatar-logo.avif',
-  '/assets/lab-hardware.avif',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
   '/assets/og-preview.jpg',
