@@ -1,0 +1,14 @@
+{
+  "name": "darshan-security-dossier",
+  "version": "1.0.0",
+  "description": "Personal CS, Cybersecurity & Ethical Hacking portfolio dossier for Darshan (@gitxdarshann / @zyreb).",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js && node --check config.js && node --check app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

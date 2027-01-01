@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ops">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0F0E" id="theme-color-meta" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Darshan More — CS Undergraduate · Python · AI &amp; Cybersecurity</title>
+  <meta name="description" content="Darshan More — Second-year B.Tech Computer Science student at Vijaybhoomi University. Python Developer, AI & Cybersecurity Enthusiast, Robotics & Infrastructure Explorer." />
+  <meta property="og:title" content="Darshan More — Security Dossier &amp; Engineering Lab" />
+  <meta property="og:description" content="B.Tech CS @ Vijaybhoomi University · Python · AI · Cybersecurity · Robotics · darshan.more@vijaybhoomi.edu.in" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Darshan More — CS · Python · AI &amp; Cybersecurity" />
+  <meta name="twitter:description" content="B.Tech CS @ Vijaybhoomi University · Interactive Portfolio &amp; Security Lab" />
+  <meta name="twitter:image" content="assets/og-preview.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-layer" aria-hidden="true"></div>
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+  </div>
+
+  <!-- Persistent Minimal Instrument Header -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#index" class="brand" id="brand-link" aria-label="Darshan home">
+        <img
+          src="assets/avatar-logo.jpg?v=2"
+          alt="Darshan avatar logo"
+          class="brand-avatar"
+          width="32"
+          height="32"
+        />
+        <span class="brand-name" id="header-name">DARSHAN</span>
+      </a>
+
+      <div class="topbar-actions">
+        <span class="clock-readout mono" id="ist-clock" title="India Standard Time">--:--:-- IST</span>
+        <button type="button" class="instrument-btn mono" id="inspect-toggle" aria-pressed="false" title="Toggle viewport inspector overlay">
+          <span class="btn-dot" aria-hidden="true"></span>
+          <span>HUD</span>
+        </button>
+        <button type="button" class="instrument-btn mono" id="theme-toggle" aria-label="Switch between Night Ops and Paper Dossier theme">
+          <span id="theme-label">PAPER</span>
+        </button>
+        <button type="button" class="instrument-btn instrument-btn--cmd mono" id="palette-open" aria-label="Open quick command palette">
+          <span>CMD</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 01: HERO / INDEX -->
+    <section class="section hero" id="index" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title" id="hero-title" data-scramble="DARSHAN MORE">DARSHAN MORE</h1>
+
+          <p class="hero-role" id="hero-role">
+            Computer Science Undergraduate · Python Developer · AI &amp; Cybersecurity Enthusiast
+          </p>
+
+          <p class="hero-manifesto" id="hero-manifesto"></p>
+
+          <div class="manifesto-hint mono">
+            <span class="hint-key">TIP</span>
+            <span id="redaction-status">Tap hatched strips to decrypt</span>
+            <button type="button" class="inline-link mono" id="reveal-all-btn">Decrypt all</button>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary" id="hero-projects-btn">
+              <span>View Projects</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#shell" class="btn btn-secondary" id="hero-shell-btn">
+              <span>Launch Shell</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L4 14M10 14H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-handle-strip" id="hero-handle-strip">
+            <!-- Populated with real social logos from app.js -->
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <figure class="hardware-frame" id="hardware-frame">
+            <span class="tick tick-tl" aria-hidden="true"></span>
+            <span class="tick tick-tr" aria-hidden="true"></span>
+            <span class="tick tick-bl" aria-hidden="true"></span>
+            <span class="tick tick-br" aria-hidden="true"></span>
+
+            <img
+              src="assets/hero-hardware.jpg"
+              alt="Custom matte-black anodized cryptographic hardware module with exposed brass circuit traces and warm amber indicator LED"
+              class="hardware-img"
+              width="1200"
+              height="900"
+              fetchpriority="high"
+            />
+
+            <div class="inspector-overlay mono" id="inspector-overlay" aria-hidden="true">
+              <div class="hud-cell hud-top-left">
+                <span class="hud-label">NODE</span>
+                <span class="hud-val" id="hud-env">DETECTING</span>
+              </div>
+              <div class="hud-cell hud-top-right">
+                <span class="hud-label">VIEWPORT</span>
+                <span class="hud-val" id="hud-vp">-- × --</span>
+              </div>
+              <div class="hud-cell hud-bottom-left">
+                <span class="hud-label">INPUT</span>
+                <span class="hud-val" id="hud-touch">--</span>
+              </div>
+              <div class="hud-cell hud-bottom-right">
+                <span class="hud-label">DPR</span>
+                <span class="hud-val" id="hud-dpr">1.0×</span>
+              </div>
+            </div>
+
+            <figcaption class="hardware-caption mono">
+              <span>FIG. 01 — SYSTEMS &amp; SECURITY</span>
+              <span id="frame-status">STANDBY</span>
+            </figcaption>
+          </figure>
+
+          <div class="telemetry-bar mono">
+            <div class="tele-item">
+              <span class="tele-k">DEGREE</span>
+              <span class="tele-v">B.TECH CS</span>
+            </div>
+            <div class="tele-item">
+              <span class="tele-k">YEAR</span>
+              <span class="tele-v">2ND YEAR</span>
+            </div>
+            <div class="tele-item">
+              <span class="tele-k">STATUS</span>
+              <span class="tele-v tele-v--live">BUILDING</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle architectural marquee ticker -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track mono">
+          <span>VIJAYBHOOMI UNIVERSITY</span><span class="tk-dot">✦</span>
+          <span>PYTHON DEVELOPER</span><span class="tk-dot">✦</span>
+          <span>AI &amp; AGENTS</span><span class="tk-dot">✦</span>
+          <span>CYBERSECURITY</span><span class="tk-dot">✦</span>
+          <span>ROBOTICS &amp; COPPELIASIM</span><span class="tk-dot">✦</span>
+          <span>POSTGRESQL &amp; FIREBASE</span><span class="tk-dot">✦</span>
+          <span>GENISITE</span><span class="tk-dot">✦</span>
+          <span>UNILOOP</span><span class="tk-dot">✦</span>
+          <span>VIJAYBHOOMI UNIVERSITY</span><span class="tk-dot">✦</span>
+          <span>PYTHON DEVELOPER</span><span class="tk-dot">✦</span>
+          <span>AI &amp; AGENTS</span><span class="tk-dot">✦</span>
+          <span>CYBERSECURITY</span><span class="tk-dot">✦</span>
+          <span>ROBOTICS &amp; COPPELIASIM</span><span class="tk-dot">✦</span>
+          <span>POSTGRESQL &amp; FIREBASE</span><span class="tk-dot">✦</span>
+          <span>GENISITE</span><span class="tk-dot">✦</span>
+          <span>UNILOOP</span><span class="tk-dot">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ABOUT & TECHNICAL SKILLS -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-meta mono">01 / PROFILE &amp; STACK</div>
+          <h2 class="section-title" id="about-heading">About &amp; Technical Skills</h2>
+          <p class="section-lead" id="about-lead">
+            Understanding technology beyond its surface-level usage — from servers and databases to AI models and hardware.
+          </p>
+        </div>
+
+        <div class="tracks-layout">
+          <div class="tracks-ledger" id="skills-ledger" role="list">
+            <!-- Populated with all 6 skill domains from config.js -->
+          </div>
+
+          <aside class="identity-column">
+            <figure class="prism-frame">
+              <img
+                src="assets/identity-prism.jpg"
+                alt="Frosted smoked-glass monolith enclosing a precision brushed-bronze gyroscope"
+                class="prism-img"
+                width="800"
+                height="800"
+                loading="lazy"
+              />
+              <figcaption class="prism-caption mono">
+                <span>VIJAYBHOOMI UNIVERSITY</span>
+                <span>B.TECH CS · YR 02</span>
+              </figcaption>
+            </figure>
+
+            <div class="note-card">
+              <div class="note-label mono">ABOUT ME</div>
+              <div id="about-paragraphs" class="about-copy"></div>
+              <div class="focus-callout">
+                <div class="note-label mono">CURRENTLY FOCUSED ON</div>
+                <p class="note-text note-text--tight" id="current-focus"></p>
+              </div>
+              <div class="note-secret-wrap">
+                <button type="button" class="btn-ghost mono" id="toggle-secret-btn">
+                  Decode philosophy
+                </button>
+                <p class="note-secret" id="secret-note" hidden></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: FEATURED PROJECTS -->
+    <section class="section section--tinted" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <div class="section-meta mono">02 / FEATURED WORK</div>
+            <h2 class="section-title" id="projects-heading">Projects</h2>
+            <p class="section-lead">
+              Academic, automation, web, robotics, and fabrication builds turned into working solutions.
+            </p>
+          </div>
+
+          <div class="filter-bar mono" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="ALL">ALL</button>
+            <button type="button" class="filter-btn" data-filter="WEB">WEB</button>
+            <button type="button" class="filter-btn" data-filter="DATABASE">SQL</button>
+            <button type="button" class="filter-btn" data-filter="ROBOTICS">ROBOTICS</button>
+            <button type="button" class="filter-btn" data-filter="AUTOMATION">AUTO</button>
+            <button type="button" class="filter-btn" data-filter="HARDWARE">HW</button>
+          </div>
+        </div>
+
+        <div class="archive-grid" id="projects-grid">
+          <!-- Populated with all 6 real projects from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: AI, INFRASTRUCTURE, VENTURES & LEARNING -->
+    <section class="section" id="explore" aria-labelledby="explore-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-meta mono">03 / EXPLORATION &amp; VENTURES</div>
+          <h2 class="section-title" id="explore-heading">AI, Infrastructure &amp; Ideas</h2>
+          <p class="section-lead">
+            Experimenting with self-hosted systems, local AI agents, startup concepts, and continuous learning.
+          </p>
+        </div>
+
+        <!-- Two Column: AI/Infra Log & Currently Learning -->
+        <div class="intel-grid">
+          <article class="intel-card">
+            <div class="intel-head mono">
+              <span>AI &amp; INFRASTRUCTURE EXPLORATION</span>
+              <span class="intel-accent">LAB LOG</span>
+            </div>
+            <ul class="intel-list" id="ai-infra-list"></ul>
+          </article>
+
+          <article class="intel-card">
+            <div class="intel-head mono">
+              <span>WHAT I AM CURRENTLY LEARNING</span>
+              <span class="intel-accent">ACTIVE</span>
+            </div>
+            <ul class="intel-list" id="learning-list"></ul>
+          </article>
+        </div>
+
+        <!-- Entrepreneurial Interests: Genisite & UniLoop -->
+        <div class="ventures-wrap">
+          <div class="sub-eyebrow mono">ENTREPRENEURIAL INTERESTS</div>
+          <div class="ventures-grid" id="ventures-grid"></div>
+        </div>
+
+        <!-- Beyond Coding -->
+        <div class="beyond-bar">
+          <div class="beyond-label mono">BEYOND CODING</div>
+          <p class="beyond-text" id="beyond-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: INTERACTIVE SECURITY MICRO-LAB -->
+    <section class="section section--tinted" id="lab" aria-labelledby="lab-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-meta mono">04 / INTERACTIVE LAB</div>
+          <h2 class="section-title" id="lab-heading">Pocket Crypto Workbench</h2>
+          <p class="section-lead">
+            Real client-side utilities — zero servers, zero data sent anywhere. Tap, shift, and inspect.
+          </p>
+        </div>
+
+        <figure class="lab-banner">
+          <img
+            src="assets/lab-hardware.jpg"
+            alt="Matte-black knurled rotary controller beside coiled braided copper cable and optical glass prism catching warm amber light"
+            class="lab-banner-img"
+            width="1400"
+            height="788"
+            loading="lazy"
+          />
+          <figcaption class="lab-banner-cap mono">
+            <span>LOCAL SANDBOX — 100% IN-BROWSER</span>
+            <span>OFFLINE READY</span>
+          </figcaption>
+        </figure>
+
+        <div class="workbench" id="workbench">
+          <div class="tab-bar" role="tablist" aria-label="Security workbench tools">
+            <button type="button" class="tab-btn mono is-active" role="tab" aria-selected="true" aria-controls="panel-codec" id="tab-codec" data-tab="codec">
+              CODEC
+            </button>
+            <button type="button" class="tab-btn mono" role="tab" aria-selected="false" aria-controls="panel-entropy" id="tab-entropy" data-tab="entropy">
+              ENTROPY
+            </button>
+            <button type="button" class="tab-btn mono" role="tab" aria-selected="false" aria-controls="panel-caesar" id="tab-caesar" data-tab="caesar">
+              CAESAR
+            </button>
+          </div>
+
+          <div class="tab-panel is-active" id="panel-codec" role="tabpanel" aria-labelledby="tab-codec">
+            <div class="tool-controls">
+              <div class="segmented" role="group" aria-label="Codec format">
+                <button type="button" class="seg-btn mono is-active" data-codec="base64" id="codec-b64">Base64</button>
+                <button type="button" class="seg-btn mono" data-codec="hex" id="codec-hex">Hex</button>
+                <button type="button" class="seg-btn mono" data-codec="rot13" id="codec-rot13">ROT13</button>
+              </div>
+              <div class="segmented" role="group" aria-label="Codec direction">
+                <button type="button" class="seg-btn mono is-active" data-dir="encode" id="dir-enc">Encode</button>
+                <button type="button" class="seg-btn mono" data-dir="decode" id="dir-dec">Decode</button>
+              </div>
+            </div>
+
+            <div class="io-grid">
+              <label class="field">
+                <span class="field-label mono">INPUT</span>
+                <textarea id="codec-input" class="field-area mono" rows="3" placeholder="Type text to encode or decode...">hello @zyreb</textarea>
+              </label>
+
+              <div class="field">
+                <div class="field-head">
+                  <span class="field-label mono">OUTPUT</span>
+                  <div class="field-actions">
+                    <button type="button" class="mini-btn mono" id="codec-swap-btn" title="Swap output into input">⇅ Swap</button>
+                    <button type="button" class="mini-btn mono" id="codec-copy-btn">Copy</button>
+                  </div>
+                </div>
+                <pre class="field-output mono" id="codec-output" aria-live="polite"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-entropy" role="tabpanel" aria-labelledby="tab-entropy" hidden>
+            <div class="entropy-top">
+              <label class="field field--grow">
+                <span class="field-label mono">TEST STRING (STAYS ON DEVICE)</span>
+                <input
+                  type="text"
+                  id="entropy-input"
+                  class="field-input mono"
+                  value="zyreb#426!Lab"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Enter a passphrase to inspect..."
+                />
+              </label>
+              <button type="button" class="btn btn-secondary mono" id="entropy-gen-btn">Generate</button>
+            </div>
+
+            <div class="entropy-meter-wrap">
+              <div class="entropy-meter-head mono">
+                <span id="entropy-verdict">STRONG</span>
+                <span id="entropy-bits">0.0 bits</span>
+              </div>
+              <div class="entropy-bar" aria-hidden="true">
+                <div class="entropy-bar-fill" id="entropy-bar-fill"></div>
+              </div>
+            </div>
+
+            <div class="entropy-stats mono">
+              <div class="stat-cell">
+                <span class="stat-k">LENGTH</span>
+                <span class="stat-v" id="stat-len">0</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-k">POOL</span>
+                <span class="stat-v" id="stat-pool">0</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-k">EST. CRACK</span>
+                <span class="stat-v" id="stat-crack">—</span>
+              </div>
+            </div>
+
+            <div class="charset-row mono" id="charset-row">
+              <span class="class-chip" id="cc-lower">a–z</span>
+              <span class="class-chip" id="cc-upper">A–Z</span>
+              <span class="class-chip" id="cc-digit">0–9</span>
+              <span class="class-chip" id="cc-sym">!@#$</span>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-caesar" role="tabpanel" aria-labelledby="tab-caesar" hidden>
+            <div class="caesar-controls">
+              <label class="field field--grow">
+                <span class="field-label mono">PLAINTEXT</span>
+                <input
+                  type="text"
+                  id="caesar-input"
+                  class="field-input mono"
+                  value="explore experiment build test improve"
+                  spellcheck="false"
+                  placeholder="Type a message to shift..."
+                />
+              </label>
+
+              <label class="shift-control">
+                <span class="field-label mono">SHIFT: <strong id="caesar-shift-val">+07</strong></span>
+                <input type="range" id="caesar-slider" class="range-input" min="0" max="25" value="7" />
+              </label>
+            </div>
+
+            <div class="alphabet-strip mono" id="alphabet-strip" aria-label="Caesar alphabet shift mapping"></div>
+
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label mono">SHIFTED OUTPUT</span>
+                <button type="button" class="mini-btn mono" id="caesar-copy-btn">Copy</button>
+              </div>
+              <pre class="field-output mono" id="caesar-output" aria-live="polite"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: LIVE INTERACTIVE SHELL -->
+    <section class="section" id="shell" aria-labelledby="shell-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-meta mono">05 / INTERACTIVE CONSOLE</div>
+          <h2 class="section-title" id="shell-heading">Command Shell</h2>
+          <p class="section-lead">
+            Tap any quick command chip below — built for effortless thumb navigation on Android WebView — or type your own.
+          </p>
+        </div>
+
+        <div class="terminal-chassis" id="terminal-chassis">
+          <div class="terminal-bar mono">
+            <div class="term-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="term-title">guest@darshan-more:~</span>
+            <button type="button" class="term-clear mono" id="term-clear-btn">CLEAR</button>
+          </div>
+
+          <div class="term-log mono" id="term-log" role="log" aria-live="polite" aria-label="Interactive terminal output"></div>
+
+          <div class="quick-cmds" role="group" aria-label="Quick terminal commands">
+            <button type="button" class="qcmd mono" data-cmd="whoami">whoami</button>
+            <button type="button" class="qcmd mono" data-cmd="email">email</button>
+            <button type="button" class="qcmd mono" data-cmd="education">education</button>
+            <button type="button" class="qcmd mono" data-cmd="projects">projects</button>
+            <button type="button" class="qcmd mono" data-cmd="skills">skills</button>
+            <button type="button" class="qcmd mono" data-cmd="ai">ai</button>
+            <button type="button" class="qcmd mono" data-cmd="ventures">ventures</button>
+            <button type="button" class="qcmd mono" data-cmd="learning">learning</button>
+            <button type="button" class="qcmd mono" data-cmd="socials">socials</button>
+            <button type="button" class="qcmd mono" data-cmd="nmap">nmap</button>
+            <button type="button" class="qcmd mono" data-cmd="theme">theme</button>
+            <button type="button" class="qcmd mono" data-cmd="help">help</button>
+          </div>
+
+          <form class="term-input-row" id="term-form" autocomplete="off">
+            <label for="term-input" class="term-prompt mono">$</label>
+            <input
+              type="text"
+              id="term-input"
+              class="term-input mono"
+              placeholder="type help, whoami, projects, ai, ventures..."
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+            />
+            <button type="submit" class="term-run mono" id="term-run-btn">RUN</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: SIGNAL HUB / SOCIAL HANDLES -->
+    <section class="section section--tinted" id="links" aria-labelledby="links-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-meta mono">06 / SIGNAL CHANNELS</div>
+          <h2 class="section-title" id="links-heading">Let&apos;s Connect</h2>
+          <p class="section-lead" id="availability-line">
+            I am always interested in connecting with developers, technology enthusiasts, founders, and people working on interesting technical projects.
+          </p>
+        </div>
+
+        <div class="social-grid" id="social-grid">
+          <!-- Populated with authentic social logos from app.js -->
+        </div>
+
+        <div class="signal-card-bar">
+          <div>
+            <div class="signal-card-k mono">ONE-TAP EXPORT</div>
+            <p class="signal-card-v">Copy Darshan&apos;s profile summary and all four verified social handles in one tap.</p>
+          </div>
+          <button type="button" class="btn btn-primary mono" id="copy-all-socials">
+            Copy Signal Card
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner mono">
+      <span>© <span id="footer-year">2027</span> DARSHAN MORE · @zyreb</span>
+      <span class="footer-note">VIJAYBHOOMI UNIVERSITY · B.TECH CS</span>
+      <a href="#index" class="footer-top" id="back-to-top">TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- Android WebView First: Thumb-Friendly Bottom Signal Dock -->
+  <nav class="dock" aria-label="Primary navigation">
+    <a href="#index" class="dock-item is-active" data-section="index" id="dock-index">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.8" />
+        <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+      </svg>
+      <span class="mono">INDEX</span>
+    </a>
+    <a href="#about" class="dock-item" data-section="about" id="dock-about">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <circle cx="12" cy="8.5" r="3.5" stroke="currentColor" stroke-width="1.8" />
+        <path d="M5 19.5C5.6 15.8 8.4 13.8 12 13.8C15.6 13.8 18.4 15.8 19 19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <span class="mono">ABOUT</span>
+    </a>
+    <a href="#projects" class="dock-item" data-section="projects" id="dock-projects">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.8" />
+        <path d="M8 10H16M8 14H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <span class="mono">WORK</span>
+    </a>
+    <a href="#shell" class="dock-item" data-section="shell" id="dock-shell">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M5 7L10 12L5 17M12 17H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="mono">SHELL</span>
+    </a>
+    <a href="#links" class="dock-item" data-section="links" id="dock-links">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+        <path d="M10 14L14 10M7.5 16.5L5.8 18.2C4.5 19.5 2.4 17.4 3.7 16.1L6.6 13.2C7.9 11.9 10 14 8.7 15.3M16.5 7.5L18.2 5.8C19.5 4.5 21.6 6.6 20.3 7.9L17.4 10.8C16.1 12.1 14 10 15.3 8.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <span class="mono">LINKS</span>
+    </a>
+  </nav>
+
+  <!-- Project Case-Study Bottom Sheet -->
+  <div class="case-backdrop" id="case-backdrop" hidden>
+    <div class="case-sheet" role="dialog" aria-modal="true" aria-labelledby="case-title">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="case-head">
+        <div class="case-meta mono" id="case-meta">PRJ-01 · DATABASE</div>
+        <button type="button" class="mini-btn mono" id="case-close">CLOSE</button>
+      </div>
+      <div class="case-body">
+        <h3 class="case-title" id="case-title">Project Title</h3>
+        <p class="case-summary" id="case-summary"></p>
+
+        <div class="case-block">
+          <div class="case-label mono">01 / PROBLEM</div>
+          <p class="case-text" id="case-problem"></p>
+        </div>
+
+        <div class="case-block">
+          <div class="case-label mono">02 / HOW IT WORKS</div>
+          <p class="case-text" id="case-how"></p>
+        </div>
+
+        <div class="case-block">
+          <div class="case-label mono">03 / TECH STACK</div>
+          <div class="topic-list" id="case-tags"></div>
+        </div>
+
+        <div class="case-block">
+          <div class="case-label mono">04 / KEY LEARNINGS</div>
+          <ul class="intel-list case-list" id="case-learnings"></ul>
+        </div>
+      </div>
+      <div class="case-actions">
+        <a href="#" class="btn btn-primary mono" id="case-open-link" target="_blank" rel="noopener noreferrer">Open Link ↗</a>
+        <button type="button" class="btn btn-secondary mono" id="case-copy-btn">Copy Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Command Drawer (⌘K / CMD Button) -->
+  <div class="palette-backdrop" id="palette-backdrop" hidden>
+    <div class="palette-sheet" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+      <div class="palette-head mono">
+        <span id="palette-title">QUICK COMMANDS</span>
+        <button type="button" class="mini-btn mono" id="palette-close">ESC</button>
+      </div>
+      <div class="palette-search-wrap">
+        <input
+          type="text"
+          id="palette-search"
+          class="palette-search mono"
+          placeholder="Search sections, actions, or handles..."
+          autocomplete="off"
+        />
+      </div>
+      <ul class="palette-list" id="palette-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- WebView-Safe Toast Notification -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

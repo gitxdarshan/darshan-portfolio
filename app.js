@@ -1,0 +1,1097 @@
+(() => {
+  'use strict';
+
+  const cfg = window.PORTFOLIO_CONFIG;
+  if (!cfg) return;
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  /* ------------------------------------------------------------------------
+     WebView-Safe Utilities (No alert/confirm, safe clipboard fallback)
+  ------------------------------------------------------------------------ */
+  let toastTimer = null;
+  function showToast(msg) {
+    const elToast = $('#toast');
+    if (!elToast) return;
+    elToast.textContent = msg;
+    elToast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => elToast.classList.remove('is-visible'), 2300);
+  }
+
+  function safeVibrate(ms = 12) {
+    try {
+      if (navigator.vibrate) navigator.vibrate(ms);
+    } catch {
+      /* Ignore WebView restrictions */
+    }
+  }
+
+  async function copyText(text, label = 'Copied') {
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch {
+      ok = false;
+    }
+
+    if (!ok) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+    }
+
+    safeVibrate(10);
+    showToast(ok ? `${label}: ${text.length > 26 ? 'ready' : text}` : 'Copy unavailable');
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  /* ------------------------------------------------------------------------
+     Authentic Social Platform & Official Email Brand Logos
+  ------------------------------------------------------------------------ */
+  function createBrandLogo(id, uid = 'card') {
+    const wrap = document.createElement('span');
+    if (id === 'email') {
+      wrap.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<rect x="1.5" y="4" width="21" height="16" rx="3.5" fill="#EA4335"/>' +
+        '<path fill="#FFFFFF" d="M4.2 6.8L12 12.6L19.8 6.8V17.2H17.1V10.6L12 14.3L6.9 10.6V17.2H4.2Z"/>' +
+        '</svg>';
+    } else if (id === 'telegram') {
+      wrap.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<circle cx="12" cy="12" r="11" fill="#26A5E4"/>' +
+        '<path fill="#FFFFFF" d="M17.34 7.12L15.32 16.65c-.15.67-.55.84-1.12.52l-3.09-2.28-1.49 1.44c-.16.16-.3.3-.62.3l.22-3.15 5.73-5.18c.25-.22-.05-.34-.39-.12L7.48 12.64 4.43 11.69c-.66-.21-.67-.66.14-.98l11.9-4.59c.55-.2 1.03.13.87 1z"/>' +
+        '</svg>';
+    } else if (id === 'github') {
+      wrap.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.57 7.18 9.96.52.1.72-.23.72-.5 0-.25-.01-1.08-.01-1.96-2.92.63-3.54-1.24-3.54-1.24-.48-1.21-1.17-1.53-1.17-1.53-.95-.65.07-.64.07-.64 1.05.07 1.61 1.08 1.61 1.08.94 1.6 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.4-2.33-.26-4.78-1.17-4.78-5.19 0-1.15.41-2.08 1.08-2.82-.11-.27-.47-1.33.1-2.78 0 0 .88-.28 2.89 1.08a10.02 10.02 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.57 1.45.21 2.51.11 2.78.67.74 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.71.97.71 1.95 0 1.41-.01 2.54-.01 2.89 0 .28.19.61.72.5A10.5 10.5 0 0 0 22.5 12c0-5.8-4.7-10.5-10.5-10.5Z"/>' +
+        '</svg>';
+    } else {
+      const gradId = `ig-grad-${uid}-${id}`;
+      wrap.innerHTML =
+        `<svg viewBox="0 0 24 24" aria-hidden="true">` +
+        `<defs><radialGradient id="${gradId}" cx="30%" cy="107%" r="150%">` +
+        `<stop offset="0%" stop-color="#fdf497"/>` +
+        `<stop offset="5%" stop-color="#fdf497"/>` +
+        `<stop offset="45%" stop-color="#fd5949"/>` +
+        `<stop offset="60%" stop-color="#d6249f"/>` +
+        `<stop offset="90%" stop-color="#285AEB"/>` +
+        `</radialGradient></defs>` +
+        `<rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#${gradId})"/>` +
+        `<rect x="5.4" y="5.4" width="13.2" height="13.2" rx="3.9" fill="none" stroke="#FFFFFF" stroke-width="1.75"/>` +
+        `<circle cx="12" cy="12" r="3.15" fill="none" stroke="#FFFFFF" stroke-width="1.75"/>` +
+        `<circle cx="15.85" cy="8.15" r="0.95" fill="#FFFFFF"/>` +
+        `</svg>`;
+    }
+    return wrap.firstElementChild;
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Hydrate Portfolio From config.js
+  ------------------------------------------------------------------------ */
+  function hydrateIdentity() {
+    $('#header-name').textContent = cfg.identity.shortName || 'DARSHAN';
+    $('#hero-title').textContent = cfg.identity.name;
+    $('#hero-title').dataset.scramble = cfg.identity.name;
+    $('#hero-role').textContent = cfg.identity.roleLine;
+    $('#current-focus').textContent = cfg.identity.focusLine;
+    $('#secret-note').textContent = cfg.identity.secretNote;
+    $('#availability-line').textContent = cfg.identity.availability;
+    $('#beyond-text').textContent = cfg.beyondCoding;
+    $('#footer-year').textContent = String(new Date().getFullYear());
+
+    const aboutWrap = $('#about-paragraphs');
+    aboutWrap.textContent = '';
+    cfg.identity.aboutParagraphs.forEach((para) => {
+      aboutWrap.appendChild(el('p', '', para));
+    });
+
+    const manifesto = $('#hero-manifesto');
+    manifesto.textContent = '';
+    cfg.identity.manifestoParts.forEach((part) => {
+      if (part.type === 'redacted') {
+        const btn = el('span', 'redacted', part.value);
+        btn.setAttribute('role', 'button');
+        btn.setAttribute('tabindex', '0');
+        btn.setAttribute('aria-pressed', 'false');
+        btn.setAttribute('aria-label', `Reveal hidden text: ${part.hint || 'Tap to decrypt'}`);
+        const toggleReveal = () => {
+          const revealed = btn.classList.toggle('is-revealed');
+          btn.setAttribute('aria-pressed', String(revealed));
+          safeVibrate(8);
+          updateRedactionStatus();
+        };
+        btn.addEventListener('click', toggleReveal);
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleReveal();
+          }
+        });
+        manifesto.appendChild(btn);
+      } else {
+        manifesto.appendChild(document.createTextNode(part.value));
+      }
+    });
+
+    // Hero chips: direct clickable links to open Email / Telegram / GitHub / Instagram apps
+    const chipStrip = $('#hero-handle-strip');
+    chipStrip.textContent = '';
+    cfg.socials.forEach((s) => {
+      const chip = el('a', 'handle-chip mono');
+      chip.href = s.url;
+      if (!s.url.startsWith('mailto:')) {
+        chip.target = '_blank';
+        chip.rel = 'noopener noreferrer';
+      }
+      chip.id = `hero-chip-${s.id}`;
+      chip.setAttribute('aria-label', `Open ${s.label} ${s.handle}`);
+      const logoHolder = el('span', 'chip-logo');
+      logoHolder.appendChild(createBrandLogo(s.id, 'hero'));
+      chip.append(logoHolder, el('span', '', s.shortLabel || s.handle));
+      chipStrip.appendChild(chip);
+    });
+  }
+
+  function updateRedactionStatus() {
+    const all = $$('.redacted');
+    const open = all.filter((n) => n.classList.contains('is-revealed')).length;
+    const status = $('#redaction-status');
+    const btn = $('#reveal-all-btn');
+    if (open === all.length && all.length > 0) {
+      status.textContent = 'All redacted strips decrypted';
+      btn.textContent = 'Re-redact';
+    } else {
+      status.textContent = `${open}/${all.length} strips decrypted — tap to reveal`;
+      btn.textContent = 'Decrypt all';
+    }
+  }
+
+  function hydrateSkills() {
+    const ledger = $('#skills-ledger');
+    ledger.textContent = '';
+    cfg.skillGroups.forEach((item) => {
+      const row = el('article', 'track-row');
+      row.setAttribute('role', 'listitem');
+
+      const code = el('div', 'track-code mono', item.code);
+
+      const main = el('div', 'track-main');
+      main.appendChild(el('h3', 'track-title', item.domain));
+      main.appendChild(el('p', 'track-summary', item.summary));
+
+      const topics = el('div', 'topic-list');
+      item.topics.forEach((t) => topics.appendChild(el('span', 'topic-tag mono', t)));
+      main.appendChild(topics);
+
+      const status = el('div', 'track-status mono', item.status);
+
+      row.append(code, main, status);
+      ledger.appendChild(row);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Projects Grid + Interactive Case-Study Bottom Sheet
+  ------------------------------------------------------------------------ */
+  let currentFilter = 'ALL';
+  let activeCaseProject = null;
+
+  function openCaseStudy(proj) {
+    activeCaseProject = proj;
+    $('#case-meta').textContent = `${proj.id} · ${proj.categoryLabel} · ${proj.status}`;
+    $('#case-title').textContent = proj.title;
+    $('#case-summary').textContent = proj.summary;
+    $('#case-problem').textContent = proj.problem;
+    $('#case-how').textContent = proj.howItWorks;
+
+    const tagBox = $('#case-tags');
+    tagBox.textContent = '';
+    proj.tags.forEach((t) => tagBox.appendChild(el('span', 'topic-tag mono', t)));
+
+    const learnList = $('#case-learnings');
+    learnList.textContent = '';
+    (proj.learnings || []).forEach((l) => learnList.appendChild(el('li', '', l)));
+
+    const openLink = $('#case-open-link');
+    openLink.href = proj.url;
+    openLink.textContent = `Open on ${proj.cta} ↗`;
+
+    $('#case-backdrop').hidden = false;
+    document.body.style.overflow = 'hidden';
+    safeVibrate(10);
+  }
+
+  function closeCaseStudy() {
+    $('#case-backdrop').hidden = true;
+    document.body.style.overflow = '';
+    activeCaseProject = null;
+  }
+
+  function hydrateProjects() {
+    const grid = $('#projects-grid');
+    grid.textContent = '';
+    const filtered = cfg.projects.filter((item) => {
+      if (currentFilter === 'ALL') return true;
+      return item.category.toUpperCase() === currentFilter;
+    });
+
+    filtered.forEach((item) => {
+      const card = el('article', 'archive-card archive-card--interactive');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.id = `project-card-${item.id.toLowerCase()}`;
+      card.setAttribute('aria-label', `Open case study for ${item.title}`);
+
+      const body = el('div');
+      const top = el('div', 'archive-top mono');
+      top.appendChild(el('span', '', `${item.id} · ${item.categoryLabel}`));
+      top.appendChild(el('span', 'archive-status', item.status));
+
+      body.appendChild(top);
+      body.appendChild(el('h3', 'archive-title', item.title));
+      body.appendChild(el('p', 'archive-summary', item.summary));
+
+      const foot = el('div', 'archive-foot');
+      const tags = el('div', 'topic-list');
+      item.tags.slice(0, 3).forEach((tg) => tags.appendChild(el('span', 'topic-tag mono', tg)));
+
+      const hint = el('span', 'archive-cta mono', 'Case Study ›');
+      foot.append(tags, hint);
+      card.append(body, foot);
+
+      const trigger = () => openCaseStudy(item);
+      card.addEventListener('click', trigger);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          trigger();
+        }
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  function hydrateExploration() {
+    const aiList = $('#ai-infra-list');
+    aiList.textContent = '';
+    cfg.aiInfraExploration.forEach((line) => aiList.appendChild(el('li', '', line)));
+
+    const learnList = $('#learning-list');
+    learnList.textContent = '';
+    cfg.currentlyLearning.forEach((line) => learnList.appendChild(el('li', '', line)));
+
+    const vGrid = $('#ventures-grid');
+    vGrid.textContent = '';
+    cfg.ventures.forEach((v) => {
+      const card = el('article', 'venture-card');
+      const top = el('div', 'venture-top mono');
+      top.append(el('span', '', v.code), el('span', 'venture-stage', v.stage));
+
+      const name = el('h3', 'venture-name', v.name);
+      const desc = el('p', 'venture-desc', v.description);
+
+      const tags = el('div', 'topic-list');
+      v.focus.forEach((f) => tags.appendChild(el('span', 'topic-tag mono', f)));
+
+      card.append(top, name, desc, tags);
+      vGrid.appendChild(card);
+    });
+  }
+
+  function hydrateSocials() {
+    const grid = $('#social-grid');
+    grid.textContent = '';
+    cfg.socials.forEach((s) => {
+      const card = el('article', 'social-card');
+
+      const head = el('div', 'social-head');
+      const brand = el('div', 'social-brand');
+      const iconWrap = el('div', 'social-icon social-icon--brand');
+      iconWrap.appendChild(createBrandLogo(s.id, 'card'));
+
+      const textWrap = el('div');
+      textWrap.appendChild(el('div', 'social-platform mono', s.label));
+      const handleEl = el(
+        'div',
+        s.id === 'email' ? 'social-handle social-handle--email' : 'social-handle',
+        s.handle
+      );
+      textWrap.appendChild(handleEl);
+      brand.append(iconWrap, textWrap);
+
+      const tag = el('span', 'social-tag mono', s.tag);
+      head.append(brand, tag);
+
+      const note = el('p', 'social-note', s.note);
+
+      const actions = el('div', 'social-actions');
+      const openBtn = el(
+        'a',
+        'social-btn social-btn--open mono',
+        s.id === 'email' ? 'SEND MAIL ↗' : 'OPEN ↗'
+      );
+      openBtn.href = s.url;
+      if (!s.url.startsWith('mailto:')) {
+        openBtn.target = '_blank';
+        openBtn.rel = 'noopener noreferrer';
+      }
+      openBtn.id = `open-${s.id}`;
+
+      const copyBtn = el('button', 'social-btn social-btn--copy mono', 'COPY');
+      copyBtn.type = 'button';
+      copyBtn.id = `copy-${s.id}`;
+      copyBtn.addEventListener('click', () => copyText(s.handle, s.label));
+
+      actions.append(openBtn, copyBtn);
+      card.append(head, note, actions);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Kinetic Scramble Decode on Hero Name
+  ------------------------------------------------------------------------ */
+  function runScramble(node) {
+    if (!node) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const target = node.dataset.scramble || node.textContent;
+    if (reduced) {
+      node.textContent = target;
+      return;
+    }
+
+    const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#%&';
+    let frame = 0;
+    const maxFrames = 20;
+    const timer = setInterval(() => {
+      frame += 1;
+      const resolvedCount = Math.floor((frame / maxFrames) * target.length);
+      let out = '';
+      for (let i = 0; i < target.length; i++) {
+        if (target[i] === ' ') out += ' ';
+        else if (i < resolvedCount) out += target[i];
+        else out += glyphs[Math.floor(Math.random() * glyphs.length)];
+      }
+      node.textContent = out;
+      if (frame >= maxFrames) {
+        node.textContent = target;
+        clearInterval(timer);
+      }
+    }, 34);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Theme Toggle & Inspector HUD
+  ------------------------------------------------------------------------ */
+  function applyTheme(mode, notify = false) {
+    document.documentElement.dataset.theme = mode;
+    const isPaper = mode === 'paper';
+    $('#theme-label').textContent = isPaper ? 'OPS' : 'PAPER';
+    const meta = $('#theme-color-meta');
+    if (meta) meta.content = isPaper ? '#EFECE4' : '#0D0F0E';
+    try {
+      localStorage.setItem('darshan-theme', mode);
+    } catch {
+      /* ignore WebView storage blocks */
+    }
+    if (notify) {
+      safeVibrate(10);
+      showToast(isPaper ? 'Paper Dossier Mode' : 'Night Ops Mode');
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.dataset.theme || 'ops';
+    applyTheme(current === 'ops' ? 'paper' : 'ops', true);
+  }
+
+  function updateHudMetrics() {
+    const ua = navigator.userAgent || '';
+    const isWebView = /; wv\)|\bWebView\b/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+    let envLabel = 'DESKTOP';
+    if (isAndroid && isWebView) envLabel = 'ANDROID WV';
+    else if (isAndroid) envLabel = 'ANDROID';
+    else if (/iPhone|iPad|iPod/i.test(ua)) envLabel = 'IOS';
+
+    $('#hud-env').textContent = envLabel;
+    $('#hud-vp').textContent = `${window.innerWidth} × ${window.innerHeight}`;
+    $('#hud-touch').textContent = 'ontouchstart' in window || navigator.maxTouchPoints > 0 ? 'TOUCH' : 'POINTER';
+    $('#hud-dpr').textContent = `${(window.devicePixelRatio || 1).toFixed(1)}×`;
+  }
+
+  function toggleInspector() {
+    const active = document.body.classList.toggle('is-inspecting');
+    $('#inspect-toggle').setAttribute('aria-pressed', String(active));
+    $('#frame-status').textContent = active ? 'INSPECTING' : 'STANDBY';
+    updateHudMetrics();
+    safeVibrate(10);
+    showToast(active ? 'HUD Inspector ON' : 'HUD Inspector OFF');
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Clock, Scroll Rail & Dock Scroll Spy
+  ------------------------------------------------------------------------ */
+  function updateClock() {
+    const elClock = $('#ist-clock');
+    if (!elClock) return;
+    try {
+      const formatted = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }).format(new Date());
+      elClock.textContent = `${formatted} IST`;
+    } catch {
+      elClock.textContent = 'IST';
+    }
+  }
+
+  function updateScrollRail() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    $('#scroll-rail-fill').style.width = `${pct.toFixed(1)}%`;
+  }
+
+  function setupScrollSpy() {
+    const dockItems = $$('.dock-item');
+    const sections = dockItems
+      .map((item) => document.getElementById(item.dataset.section))
+      .filter(Boolean);
+
+    if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        dockItems.forEach((d) => {
+          d.classList.toggle('is-active', d.dataset.section === visible.target.id);
+        });
+      },
+      { rootMargin: '-25% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+
+    sections.forEach((s) => io.observe(s));
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Pocket Crypto Workbench (Codec · Entropy · Caesar)
+  ------------------------------------------------------------------------ */
+  let activeCodec = 'base64';
+  let activeDir = 'encode';
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    bytes.forEach((b) => (bin += String.fromCharCode(b)));
+    return btoa(bin);
+  }
+
+  function base64ToUtf8(b64) {
+    const bin = atob(b64.replace(/\s+/g, ''));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
+  function utf8ToHex(str) {
+    return Array.from(new TextEncoder().encode(str))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join(' ');
+  }
+
+  function hexToUtf8(hex) {
+    const clean = hex.replace(/[^0-9a-fA-F]/g, '');
+    if (clean.length % 2 !== 0) throw new Error('Hex length must be even');
+    const bytes = new Uint8Array(clean.length / 2);
+    for (let i = 0; i < clean.length; i += 2) {
+      bytes[i / 2] = parseInt(clean.slice(i, i + 2), 16);
+    }
+    return new TextDecoder().decode(bytes);
+  }
+
+  function rot13(str) {
+    return str.replace(/[a-zA-Z]/g, (c) => {
+      const base = c <= 'Z' ? 65 : 97;
+      return String.fromCharCode(((c.charCodeAt(0) - base + 13) % 26) + base);
+    });
+  }
+
+  function updateCodec() {
+    const input = $('#codec-input').value;
+    const output = $('#codec-output');
+    if (!input) {
+      output.textContent = '—';
+      return;
+    }
+    try {
+      let res = '';
+      if (activeCodec === 'base64') {
+        res = activeDir === 'encode' ? utf8ToBase64(input) : base64ToUtf8(input);
+      } else if (activeCodec === 'hex') {
+        res = activeDir === 'encode' ? utf8ToHex(input) : hexToUtf8(input);
+      } else {
+        res = rot13(input);
+      }
+      output.textContent = res;
+    } catch {
+      output.textContent = '[INVALID INPUT FOR DECODE]';
+    }
+  }
+
+  function formatCrackTime(bits) {
+    const guesses = Math.pow(2, Math.max(0, bits - 1));
+    const sec = guesses / 1e10;
+    if (sec < 1) return '< 1 sec';
+    if (sec < 60) return `${Math.round(sec)} sec`;
+    if (sec < 3600) return `${Math.round(sec / 60)} min`;
+    if (sec < 86400) return `${Math.round(sec / 3600)} hrs`;
+    if (sec < 31557600) return `${Math.round(sec / 86400)} days`;
+    const yrs = sec / 31557600;
+    if (yrs < 1e3) return `${Math.round(yrs)} yrs`;
+    if (yrs < 1e6) return `${(yrs / 1e3).toFixed(1)}k yrs`;
+    if (yrs < 1e9) return `${(yrs / 1e6).toFixed(1)}M yrs`;
+    return 'centuries+';
+  }
+
+  function updateEntropy() {
+    const val = $('#entropy-input').value || '';
+    const hasLower = /[a-z]/.test(val);
+    const hasUpper = /[A-Z]/.test(val);
+    const hasDigit = /[0-9]/.test(val);
+    const hasSym = /[^a-zA-Z0-9]/.test(val);
+
+    let pool = 0;
+    if (hasLower) pool += 26;
+    if (hasUpper) pool += 26;
+    if (hasDigit) pool += 10;
+    if (hasSym) pool += 33;
+
+    const bits = val.length && pool ? val.length * Math.log2(pool) : 0;
+    $('#stat-len').textContent = String(val.length);
+    $('#stat-pool').textContent = String(pool);
+    $('#stat-crack').textContent = val.length ? formatCrackTime(bits) : '—';
+    $('#entropy-bits').textContent = `${bits.toFixed(1)} bits`;
+
+    $('#cc-lower').classList.toggle('is-on', hasLower);
+    $('#cc-upper').classList.toggle('is-on', hasUpper);
+    $('#cc-digit').classList.toggle('is-on', hasDigit);
+    $('#cc-sym').classList.toggle('is-on', hasSym);
+
+    const fill = $('#entropy-bar-fill');
+    const verdict = $('#entropy-verdict');
+    fill.style.width = `${Math.min(100, bits)}%`;
+
+    if (bits === 0) {
+      verdict.textContent = 'EMPTY';
+      fill.style.background = 'var(--ink-muted)';
+    } else if (bits < 36) {
+      verdict.textContent = 'WEAK';
+      fill.style.background = 'var(--danger)';
+    } else if (bits < 60) {
+      verdict.textContent = 'MODERATE';
+      fill.style.background = 'var(--accent)';
+    } else if (bits < 80) {
+      verdict.textContent = 'STRONG';
+      fill.style.background = 'var(--live)';
+    } else {
+      verdict.textContent = 'FORTRESS';
+      fill.style.background = 'var(--live)';
+    }
+  }
+
+  function generatePassphrase() {
+    const charset = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*?';
+    const arr = new Uint32Array(16);
+    if (window.crypto && crypto.getRandomValues) {
+      crypto.getRandomValues(arr);
+    } else {
+      for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 1e6);
+    }
+    let out = '';
+    for (let i = 0; i < arr.length; i++) out += charset[arr[i] % charset.length];
+    $('#entropy-input').value = out;
+    updateEntropy();
+    safeVibrate(10);
+    showToast('Generated 16-char token');
+  }
+
+  function updateCaesar() {
+    const text = $('#caesar-input').value || '';
+    const shift = Number($('#caesar-slider').value) || 0;
+    $('#caesar-shift-val').textContent = `+${String(shift).padStart(2, '0')}`;
+
+    const shifted = text.replace(/[a-zA-Z]/g, (c) => {
+      const base = c <= 'Z' ? 65 : 97;
+      return String.fromCharCode(((c.charCodeAt(0) - base + shift) % 26) + base);
+    });
+    $('#caesar-output').textContent = shifted || '—';
+
+    const strip = $('#alphabet-strip');
+    strip.textContent = '';
+    for (let i = 0; i < 26; i++) {
+      const pair = el('div', 'alpha-pair');
+      pair.appendChild(el('span', 'alpha-src', String.fromCharCode(65 + i)));
+      pair.appendChild(el('span', 'alpha-dst', String.fromCharCode(65 + ((i + shift) % 26))));
+      strip.appendChild(pair);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Embedded Interactive Security Shell (100% XSS-Safe)
+  ------------------------------------------------------------------------ */
+  const termLog = $('#term-log');
+  const termInput = $('#term-input');
+  const cmdHistory = [];
+  let histIdx = -1;
+
+  function appendTerm(text, cls = '') {
+    const p = el('p', cls ? `term-line ${cls}` : 'term-line', text);
+    termLog.appendChild(p);
+    termLog.scrollTop = termLog.scrollHeight;
+  }
+
+  function bootTerminal() {
+    termLog.textContent = '';
+    appendTerm(`${cfg.identity.name} // SIGNAL SHELL v1.1`, 'term-line--ok');
+    appendTerm(`Email: ${cfg.identity.email}`, 'term-line--muted');
+    appendTerm('Type "help" or tap a quick command chip below.', 'term-line--muted');
+    appendTerm('------------------------------------------------', 'term-line--muted');
+  }
+
+  function runCommand(raw) {
+    const trimmed = raw.trim();
+    if (!trimmed) return;
+
+    cmdHistory.push(trimmed);
+    histIdx = cmdHistory.length;
+    appendTerm(`guest@darshan-more:~$ ${trimmed}`, 'term-line--cmd');
+
+    const parts = trimmed.split(/\s+/);
+    const cmd = parts[0].toLowerCase();
+    const arg = parts.slice(1).join(' ');
+
+    switch (cmd) {
+      case 'help':
+        appendTerm('Available commands:');
+        appendTerm('  whoami       — profile summary');
+        appendTerm('  email        — official university email');
+        appendTerm('  education    — university & degree');
+        appendTerm('  projects     — all 6 featured projects');
+        appendTerm('  skills       — 6 technical skill domains');
+        appendTerm('  ai           — AI & self-hosted infra exploration');
+        appendTerm('  ventures     — Genisite & UniLoop');
+        appendTerm('  learning     — currently learning log');
+        appendTerm('  socials      — email + social handles');
+        appendTerm('  nmap         — simulated portfolio scan');
+        appendTerm('  theme        — toggle Night Ops / Paper mode');
+        appendTerm('  clear        — reset terminal screen');
+        break;
+
+      case 'whoami':
+        appendTerm(`${cfg.identity.name} (@${cfg.identity.callsign})`, 'term-line--ok');
+        appendTerm(cfg.identity.roleLine);
+        appendTerm(cfg.identity.educationShort);
+        appendTerm(`Email: ${cfg.identity.email}`, 'term-line--muted');
+        break;
+
+      case 'email':
+      case 'contact':
+        appendTerm(`Official Email: ${cfg.identity.email}`, 'term-line--ok');
+        appendTerm('Copied to clipboard? Tap "Copy" under Let\'s Connect or run command palette.');
+        break;
+
+      case 'education':
+        appendTerm('Vijaybhoomi University', 'term-line--ok');
+        appendTerm('Degree: B.Tech Computer Science (2nd Year)');
+        appendTerm(`Focus:  ${cfg.identity.focusLine}`);
+        break;
+
+      case 'projects':
+      case 'archive':
+        cfg.projects.forEach((p) => {
+          appendTerm(`${p.id}  [${p.status}]  ${p.title}`);
+          appendTerm(`        ${p.tags.join(', ')}`, 'term-line--muted');
+        });
+        break;
+
+      case 'skills':
+        cfg.skillGroups.forEach((s) => {
+          appendTerm(`[${s.code}] ${s.domain}`, 'term-line--ok');
+          appendTerm(`     ${s.topics.join(', ')}`);
+        });
+        break;
+
+      case 'ai':
+        appendTerm('AI & Infrastructure Exploration:', 'term-line--ok');
+        cfg.aiInfraExploration.forEach((line) => appendTerm(`  › ${line}`));
+        break;
+
+      case 'ventures':
+        cfg.ventures.forEach((v) => {
+          appendTerm(`${v.name} [${v.stage}]`, 'term-line--ok');
+          appendTerm(`  ${v.description}`);
+        });
+        break;
+
+      case 'learning':
+        appendTerm('Currently Learning:', 'term-line--ok');
+        cfg.currentlyLearning.forEach((line) => appendTerm(`  › ${line}`));
+        break;
+
+      case 'socials':
+        cfg.socials.forEach((s) => {
+          appendTerm(`  ${s.label.padEnd(14)} ${s.handle}`);
+        });
+        break;
+
+      case 'nmap':
+        appendTerm('Running safe local dossier preview...', 'term-line--muted');
+        appendTerm('PORT     STATE   SERVICE', 'term-line--muted');
+        appendTerm('80/tcp   open    portfolio-index', 'term-line--ok');
+        appendTerm('443/tcp  open    signal-links', 'term-line--ok');
+        appendTerm('1337/tcp open    crypto-workbench', 'term-line--ok');
+        appendTerm('11434    lab     ollama-local-ai', 'term-line--ok');
+        appendTerm('Note: simulated display only — zero network scan executed.', 'term-line--muted');
+        break;
+
+      case 'cat':
+        if (arg === 'secret.txt') appendTerm(cfg.identity.secretNote, 'term-line--ok');
+        else if (arg === 'about.txt') cfg.identity.aboutParagraphs.forEach((p) => appendTerm(p));
+        else if (arg === 'socials.json') cfg.socials.forEach((s) => appendTerm(`"${s.id}": "${s.handle}"`));
+        else appendTerm('Usage: cat about.txt | cat secret.txt | cat socials.json', 'term-line--muted');
+        break;
+
+      case 'theme':
+        toggleTheme();
+        appendTerm(`Switched display theme to ${document.documentElement.dataset.theme.toUpperCase()}.`, 'term-line--ok');
+        break;
+
+      case 'hud':
+        toggleInspector();
+        appendTerm('Viewport inspector toggled.', 'term-line--ok');
+        break;
+
+      case 'ping':
+        appendTerm(`PONG from Darshan More (${cfg.identity.email})`, 'term-line--ok');
+        break;
+
+      case 'sudo':
+        appendTerm('Nice try. Ethical hackers ask for permission first.', 'term-line--err');
+        break;
+
+      case 'echo':
+        appendTerm(arg);
+        break;
+
+      case 'clear':
+        bootTerminal();
+        break;
+
+      default:
+        appendTerm(`Unknown command: "${cmd}". Type "help" to see options.`, 'term-line--err');
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Command Palette & PWA Install Support
+  ------------------------------------------------------------------------ */
+  let deferredInstallPrompt = null;
+
+  function buildPaletteCommands() {
+    const cmds = [
+      { label: 'Jump to Index', tag: 'NAV', action: () => (location.hash = '#index') },
+      { label: 'About & Technical Skills', tag: 'NAV', action: () => (location.hash = '#about') },
+      { label: 'Featured Projects (6)', tag: 'NAV', action: () => (location.hash = '#projects') },
+      { label: 'AI, Infra & Ventures', tag: 'NAV', action: () => (location.hash = '#explore') },
+      { label: 'Open Crypto Workbench', tag: 'NAV', action: () => (location.hash = '#lab') },
+      { label: 'Open Command Shell', tag: 'NAV', action: () => { location.hash = '#shell'; setTimeout(() => termInput.focus(), 260); } },
+      { label: 'Send Email to Darshan', tag: 'MAIL', action: () => { window.location.href = `mailto:${cfg.identity.email}`; } },
+      { label: `Copy Email (${cfg.identity.email})`, tag: 'COPY', action: () => copyText(cfg.identity.email, 'Email') },
+      { label: 'Copy Telegram @zyreb', tag: 'COPY', action: () => copyText('@zyreb', 'Telegram') },
+      { label: 'Copy GitHub @gitxdarshann', tag: 'COPY', action: () => copyText('@gitxdarshann', 'GitHub') },
+      { label: 'Toggle Night Ops / Paper Theme', tag: 'THEME', action: toggleTheme },
+      { label: 'Toggle Viewport Inspector HUD', tag: 'HUD', action: toggleInspector },
+    ];
+    if (deferredInstallPrompt) {
+      cmds.unshift({
+        label: 'Install App to Home Screen (PWA)',
+        tag: 'APP',
+        action: async () => {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+        },
+      });
+    }
+    return cmds;
+  }
+
+  function renderPalette(query = '') {
+    const list = $('#palette-list');
+    list.textContent = '';
+    const q = query.trim().toLowerCase();
+    const hits = buildPaletteCommands().filter(
+      (c) => !q || c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q)
+    );
+    if (hits.length === 0) {
+      list.appendChild(el('li', 'palette-item-btn mono', 'No matching command'));
+      return;
+    }
+    hits.forEach((cmd) => {
+      const li = el('li');
+      const btn = el('button', 'palette-item-btn');
+      btn.type = 'button';
+      btn.appendChild(el('span', '', cmd.label));
+      btn.appendChild(el('span', 'palette-tag mono', cmd.tag));
+      btn.addEventListener('click', () => {
+        closePalette();
+        cmd.action();
+      });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+
+  function openPalette() {
+    const backdrop = $('#palette-backdrop');
+    backdrop.hidden = false;
+    $('#palette-search').value = '';
+    renderPalette('');
+    setTimeout(() => $('#palette-search').focus(), 40);
+  }
+
+  function closePalette() {
+    $('#palette-backdrop').hidden = true;
+  }
+
+  function setupPWA() {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {
+          /* Ignore restricted WebView contexts */
+        });
+      });
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      showToast('App ready to install via CMD menu');
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Wire Events & Boot
+  ------------------------------------------------------------------------ */
+  function init() {
+    try {
+      const saved = localStorage.getItem('darshan-theme');
+      if (saved === 'paper' || saved === 'ops') applyTheme(saved, false);
+    } catch {
+      /* ignore */
+    }
+
+    hydrateIdentity();
+    hydrateSkills();
+    hydrateProjects();
+    hydrateExploration();
+    hydrateSocials();
+    updateRedactionStatus();
+    runScramble($('#hero-title'));
+    updateClock();
+    setInterval(updateClock, 1000);
+    updateHudMetrics();
+    updateScrollRail();
+    setupScrollSpy();
+    updateCodec();
+    updateEntropy();
+    updateCaesar();
+    bootTerminal();
+    setupPWA();
+
+    window.addEventListener('scroll', updateScrollRail, { passive: true });
+    window.addEventListener('resize', () => {
+      updateHudMetrics();
+      updateScrollRail();
+    });
+
+    // Case study sheet events
+    $('#case-close').addEventListener('click', closeCaseStudy);
+    $('#case-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'case-backdrop') closeCaseStudy();
+    });
+    $('#case-copy-btn').addEventListener('click', () => {
+      if (!activeCaseProject) return;
+      const summary = `${activeCaseProject.title}\nProblem: ${activeCaseProject.problem}\nStack: ${activeCaseProject.tags.join(', ')}\nLink: ${activeCaseProject.url}`;
+      copyText(summary, 'Project summary');
+    });
+
+    $('#theme-toggle').addEventListener('click', toggleTheme);
+    $('#inspect-toggle').addEventListener('click', toggleInspector);
+    $('#palette-open').addEventListener('click', openPalette);
+    $('#palette-close').addEventListener('click', closePalette);
+    $('#palette-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'palette-backdrop') closePalette();
+    });
+    $('#palette-search').addEventListener('input', (e) => renderPalette(e.target.value));
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if ($('#palette-backdrop').hidden) openPalette();
+        else closePalette();
+      } else if (e.key === 'Escape') {
+        if (!$('#case-backdrop').hidden) closeCaseStudy();
+        else if (!$('#palette-backdrop').hidden) closePalette();
+      }
+    });
+
+    $('#reveal-all-btn').addEventListener('click', () => {
+      const strips = $$('.redacted');
+      const allRevealed = strips.every((s) => s.classList.contains('is-revealed'));
+      strips.forEach((s) => {
+        s.classList.toggle('is-revealed', !allRevealed);
+        s.setAttribute('aria-pressed', String(!allRevealed));
+      });
+      safeVibrate(10);
+      updateRedactionStatus();
+    });
+
+    $('#toggle-secret-btn').addEventListener('click', () => {
+      const secret = $('#secret-note');
+      const isHidden = secret.hidden;
+      secret.hidden = !isHidden;
+      $('#toggle-secret-btn').textContent = isHidden ? 'Hide philosophy' : 'Decode philosophy';
+      safeVibrate(10);
+    });
+
+    $$('.tab-btn').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.tab;
+        $$('.tab-btn').forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        $$('.tab-panel').forEach((panel) => {
+          const active = panel.id === `panel-${id}`;
+          panel.hidden = !active;
+          panel.classList.toggle('is-active', active);
+        });
+        safeVibrate(8);
+      });
+    });
+
+    $$('[data-codec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCodec = btn.dataset.codec;
+        $$('[data-codec]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        updateCodec();
+      });
+    });
+    $$('[data-dir]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeDir = btn.dataset.dir;
+        $$('[data-dir]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        updateCodec();
+      });
+    });
+    $('#codec-input').addEventListener('input', updateCodec);
+    $('#codec-swap-btn').addEventListener('click', () => {
+      const out = $('#codec-output').textContent;
+      if (out && out !== '—' && !out.startsWith('[INVALID')) {
+        $('#codec-input').value = out;
+        activeDir = activeDir === 'encode' ? 'decode' : 'encode';
+        $$('[data-dir]').forEach((b) => b.classList.toggle('is-active', b.dataset.dir === activeDir));
+        updateCodec();
+      }
+    });
+    $('#codec-copy-btn').addEventListener('click', () => copyText($('#codec-output').textContent, 'Output'));
+
+    $('#entropy-input').addEventListener('input', updateEntropy);
+    $('#entropy-gen-btn').addEventListener('click', generatePassphrase);
+
+    $('#caesar-input').addEventListener('input', updateCaesar);
+    $('#caesar-slider').addEventListener('input', updateCaesar);
+    $('#caesar-copy-btn').addEventListener('click', () => copyText($('#caesar-output').textContent, 'Cipher'));
+
+    $('#term-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = termInput.value;
+      termInput.value = '';
+      runCommand(val);
+    });
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' && cmdHistory.length > 0) {
+        e.preventDefault();
+        histIdx = Math.max(0, histIdx - 1);
+        termInput.value = cmdHistory[histIdx];
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        histIdx = Math.min(cmdHistory.length, histIdx + 1);
+        termInput.value = cmdHistory[histIdx] || '';
+      }
+    });
+    $('#term-clear-btn').addEventListener('click', bootTerminal);
+    $$('.qcmd').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        runCommand(chip.dataset.cmd);
+        safeVibrate(8);
+      });
+    });
+
+    $$('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        $$('.filter-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        hydrateProjects();
+        safeVibrate(8);
+      });
+    });
+
+    $('#copy-all-socials').addEventListener('click', () => {
+      const card = [
+        `${cfg.identity.name}`,
+        cfg.identity.roleLine,
+        cfg.identity.educationShort,
+        '',
+        ...cfg.socials.map((s) => `${s.label}: ${s.handle}${s.url.startsWith('mailto:') ? '' : ` (${s.url})`}`),
+      ].join('\n');
+      copyText(card, 'Signal card copied');
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

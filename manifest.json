@@ -1,0 +1,26 @@
+{
+  "name": "Darshan More — Security Dossier & Lab",
+  "short_name": "Darshan",
+  "description": "Computer Science Undergraduate at Vijaybhoomi University · Python Developer · AI, Cybersecurity & Robotics Portfolio.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D0F0E",
+  "theme_color": "#0D0F0E",
+  "categories": ["education", "developer tools", "portfolio"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
