@@ -715,7 +715,7 @@
   function toggleInspector() {
     const active = document.body.classList.toggle('is-inspecting');
     $('#inspect-toggle').setAttribute('aria-pressed', String(active));
-    $('#frame-status').textContent = active ? 'INSPECTING' : 'STANDBY';
+    $('#frame-status').textContent = active ? 'INSPECTING' : 'ACTIVE';
     updateHudMetrics();
     safeVibrate(10);
     showToast(active ? 'HUD Inspector ON' : 'HUD Inspector OFF');
@@ -798,7 +798,7 @@
   let revealObserver = null;
   function setupScrollReveals(root = document) {
     const targets = $$(
-      '.track-row, .archive-card, .intel-card, .venture-card, .beyond-bar, .social-card, .workbench, .terminal-chassis, .prism-frame, .note-card',
+      '.track-row, .archive-card, .intel-card, .venture-card, .beyond-bar, .social-card, .workbench, .terminal-chassis, .flagship-card, .note-card',
       root
     );
     if (!targets.length) return;

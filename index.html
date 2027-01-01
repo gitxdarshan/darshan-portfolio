@@ -46,7 +46,6 @@
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
 
   <!-- Performance Preloads -->
-  <link rel="preload" as="image" type="image/avif" href="assets/hero-hardware.avif" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -223,11 +222,54 @@
             <span class="tick tick-bl" aria-hidden="true"></span>
             <span class="tick tick-br" aria-hidden="true"></span>
 
-            <picture>
-              <source srcset="assets/hero-hardware.avif" type="image/avif" />
-              <source srcset="assets/hero-hardware.webp" type="image/webp" />
-              <img src="assets/hero-hardware.jpg" alt="Custom matte-black anodized cryptographic hardware module with exposed brass circuit traces and warm amber indicator LED" class="hardware-img" width="1152" height="864" fetchpriority="high" />
-            </picture>
+            <div class="snapshot-panel" aria-label="Developer snapshot and flagship project">
+              <div class="snapshot-head">
+                <span class="snapshot-eyebrow mono">DEVELOPER SNAPSHOT</span>
+                <a href="https://github.com/gitxdarshan" target="_blank" rel="noopener noreferrer" class="snapshot-handle mono">@gitxdarshan ↗</a>
+              </div>
+
+              <div class="snapshot-grid">
+                <div class="snap-cell">
+                  <span class="snap-k mono">CURRENT FOCUS</span>
+                  <span class="snap-v">Backend · AI · Security</span>
+                </div>
+                <div class="snap-cell">
+                  <span class="snap-k mono">CORE STACK</span>
+                  <span class="snap-v">Python · SQL · React · Docker</span>
+                </div>
+                <div class="snap-cell">
+                  <span class="snap-k mono">PROJECTS</span>
+                  <span class="snap-v">06 Featured · 01 Live</span>
+                </div>
+                <div class="snap-cell">
+                  <span class="snap-k mono">BASE</span>
+                  <span class="snap-v">Vijaybhoomi · Mumbai</span>
+                </div>
+              </div>
+
+              <div class="flagship-card">
+                <div class="flagship-top mono">
+                  <span class="flagship-badge"><span class="flagship-dot" aria-hidden="true"></span>FLAGSHIP · LIVE</span>
+                  <span class="flagship-type">CLOUD RUN PWA</span>
+                </div>
+                <div class="flagship-body">
+                  <div class="flagship-icon" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+                      <rect x="3" y="5" width="22" height="18" rx="3" stroke="#E89E3C" stroke-width="1.6"/>
+                      <path d="M11.5 10.5L18.5 14L11.5 17.5V10.5Z" fill="#E89E3C"/>
+                    </svg>
+                  </div>
+                  <div class="flagship-copy">
+                    <div class="flagship-title">Frameline</div>
+                    <p class="flagship-desc">India OTT discovery, Top 10 charts &amp; synced Watchlist</p>
+                  </div>
+                </div>
+                <div class="flagship-actions">
+                  <a href="https://frameline-cinema.cloud.run" target="_blank" rel="noopener noreferrer" class="flagship-btn flagship-btn--primary mono">Live App ↗</a>
+                  <a href="/projects/frameline" class="flagship-btn flagship-btn--ghost mono">Case Study ›</a>
+                </div>
+              </div>
+            </div>
 
             <div class="inspector-overlay mono" id="inspector-overlay" aria-hidden="true">
               <div class="hud-cell hud-top-left">
@@ -249,8 +291,8 @@
             </div>
 
             <figcaption class="hardware-caption mono">
-              <span>FIG. 01 — SYSTEMS &amp; SECURITY</span>
-              <span id="frame-status">STANDBY</span>
+              <span>LIVE PROFILE · @GITXDARSHAN</span>
+              <span id="frame-status">ACTIVE</span>
             </figcaption>
           </figure>
 
@@ -316,18 +358,6 @@
           </div>
 
           <aside class="identity-column">
-            <figure class="prism-frame">
-              <picture>
-                <source srcset="assets/identity-prism.avif" type="image/avif" />
-                <source srcset="assets/identity-prism.webp" type="image/webp" />
-                <img src="assets/identity-prism.jpg" alt="Frosted smoked-glass monolith enclosing a precision brushed-bronze gyroscope representing cryptography and systems" class="prism-img" width="800" height="800" loading="lazy" decoding="async" />
-              </picture>
-              <figcaption class="prism-caption mono">
-                <span>VIJAYBHOOMI UNIVERSITY</span>
-                <span>B.TECH CS · YR 02</span>
-              </figcaption>
-            </figure>
-
             <div class="note-card">
               <div class="note-label mono">ABOUT ME</div>
               <div id="about-paragraphs" class="about-copy"><p>I am a second-year B.Tech Computer Science student at Vijaybhoomi University with a strong interest in technology and hands-on development across programming, cybersecurity, web development, databases, artificial intelligence, and hardware experimentation.</p></div>
