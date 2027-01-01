@@ -1,12 +1,14 @@
 {
-  "name": "darshan-security-dossier",
-  "version": "1.0.0",
-  "description": "Personal CS, Cybersecurity & Ethical Hacking portfolio dossier for Darshan (@gitxdarshann / @zyreb).",
+  "name": "darshan-more-portfolio",
+  "version": "1.2.0",
+  "description": "Personal CS, Python, AI & Cybersecurity portfolio for Darshan More (https://darshan.indevs.in/).",
   "private": true,
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "check": "node --check server.js && node --check config.js && node --check app.js"
+    "check": "node --check server.js && node --check config.js && node --check app.js && node --check sw.js && node --check scripts/indexnow.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "indexnow:dry": "node scripts/indexnow.mjs --dry-run"
   },
   "engines": {
     "node": ">=18"

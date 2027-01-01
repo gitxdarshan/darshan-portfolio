@@ -1,7 +1,9 @@
 {
+  "id": "/",
   "name": "Darshan More — Security Dossier & Lab",
   "short_name": "Darshan",
-  "description": "Computer Science Undergraduate at Vijaybhoomi University · Python Developer · AI, Cybersecurity & Robotics Portfolio.",
+  "description": "Darshan More — Computer Science Undergraduate at Vijaybhoomi University · Python Developer · AI, Cybersecurity & Robotics Portfolio.",
+  "lang": "en-IN",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

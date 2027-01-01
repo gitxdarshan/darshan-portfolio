@@ -16,6 +16,7 @@ const MIME_TYPES = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
@@ -26,9 +27,11 @@ const MIME_TYPES = {
 const ALLOWED_EXTENSIONS = new Set(Object.keys(MIME_TYPES));
 
 function setSecurityHeaders(res, ext, baseName = '') {
+  res.setHeader('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
   res.setHeader(
     'Content-Security-Policy',
@@ -38,8 +41,10 @@ function setSecurityHeaders(res, ext, baseName = '') {
   if (baseName === 'sw.js') {
     res.setHeader('Service-Worker-Allowed', '/');
     res.setHeader('Cache-Control', 'no-cache');
-  } else if (['.jpg', '.jpeg', '.png', '.webp', '.svg', '.woff2'].includes(ext)) {
-    res.setHeader('Cache-Control', 'public, max-age=86400');
+  } else if (['.jpg', '.jpeg', '.png', '.webp', '.avif', '.svg', '.woff2'].includes(ext)) {
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  } else if (['.xml', '.txt'].includes(ext)) {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
   } else {
     res.setHeader('Cache-Control', 'no-cache');
   }
@@ -80,6 +85,7 @@ const server = http.createServer((req, res) => {
     baseName.startsWith('.') ||
     normalized.includes('server.js') ||
     normalized.includes('package.json') ||
+    normalized.includes('scripts' + path.sep) ||
     normalized.includes('node_modules')
   ) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -87,14 +93,20 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const filePath = path.join(ROOT, normalized);
+  let filePath = path.join(ROOT, normalized);
   if (!filePath.startsWith(ROOT + path.sep)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
     return;
   }
 
-  const ext = path.extname(filePath).toLowerCase();
+  // Support clean URLs like /projects/firebase-chat-application -> .html
+  let ext = path.extname(filePath).toLowerCase();
+  if (!ext && fs.existsSync(`${filePath}.html`)) {
+    filePath = `${filePath}.html`;
+    ext = '.html';
+  }
+
   const targetPath = ALLOWED_EXTENSIONS.has(ext) ? filePath : path.join(ROOT, '404.html');
   const targetExt = path.extname(targetPath).toLowerCase();
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'darshan-dossier-v6';
+const CACHE_NAME = 'darshan-dossier-v7';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
@@ -7,10 +7,10 @@ const PRECACHE_ASSETS = [
   '/config.js',
   '/app.js',
   '/manifest.json',
-  '/assets/avatar-logo.jpg?v=2',
-  '/assets/hero-hardware.jpg',
-  '/assets/identity-prism.jpg',
-  '/assets/lab-hardware.jpg',
+  '/assets/avatar-logo.avif',
+  '/assets/hero-hardware.avif',
+  '/assets/identity-prism.avif',
+  '/assets/lab-hardware.avif',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
   '/assets/og-preview.jpg',
@@ -43,7 +43,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML/CSS/JS so updates reflect immediately; cache fallback offline
+  // Network-first for HTML/CSS/JS/JSON/XML so updates reflect immediately; cache fallback offline
   if (
     req.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||

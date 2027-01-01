@@ -367,6 +367,11 @@
     openLink.href = activeCaseProject.url;
     openLink.textContent = `Open on ${activeCaseProject.cta} ↗`;
 
+    const fullLink = $('#case-full-link');
+    if (fullLink && activeCaseProject.slug) {
+      fullLink.href = `/projects/${activeCaseProject.slug}`;
+    }
+
     const countEl = $('#case-count');
     if (countEl) {
       countEl.textContent = `${String(activeCaseIndex + 1).padStart(2, '0')} / ${String(cfg.projects.length).padStart(2, '0')}`;
@@ -1254,7 +1259,7 @@
 
     // Header
     const hdr = el('header', 'cv-header');
-    hdr.appendChild(el('h1', 'cv-name', cfg.identity.name));
+    hdr.appendChild(el('div', 'cv-name', cfg.identity.name));
     hdr.appendChild(el('p', 'cv-role', cfg.identity.roleLine));
     const contact = el('div', 'cv-contact');
     contact.append(

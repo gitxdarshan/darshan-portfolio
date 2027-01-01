@@ -181,6 +181,7 @@ window.PORTFOLIO_CONFIG = {
   projects: [
     {
       id: 'PRJ-01',
+      slug: 'online-retail-database-normalization',
       category: 'DATABASE',
       categoryLabel: 'DATABASE DESIGN',
       title: 'Online Retail Database Normalization',
@@ -202,6 +203,7 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       id: 'PRJ-02',
+      slug: 'firebase-chat-application',
       category: 'WEB',
       categoryLabel: 'WEB APP',
       title: 'Firebase-Based Chat Application',
@@ -223,6 +225,7 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       id: 'PRJ-03',
+      slug: 'niti-vahan-robotics-path-tracking',
       category: 'ROBOTICS',
       categoryLabel: 'ROBOTICS / E-YANTRA',
       title: 'Niti Vahan – Robotics & Path Tracking',
@@ -244,6 +247,7 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       id: 'PRJ-04',
+      slug: 'telegram-sms-forwarder',
       category: 'AUTOMATION',
       categoryLabel: 'AUTOMATION',
       title: 'Telegram SMS Forwarder',
@@ -265,6 +269,7 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       id: 'PRJ-05',
+      slug: 'laser-cut-trophy-keychain',
       category: 'HARDWARE',
       categoryLabel: 'FABRICATION',
       title: 'Laser-Cut Trophy & Personalized Keychain',
@@ -286,6 +291,7 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       id: 'PRJ-06',
+      slug: 'qr-security-guard-checkin',
       category: 'WEB',
       categoryLabel: 'SYSTEM CONCEPT',
       title: 'QR-Based Security Guard Check-In System',

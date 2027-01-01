@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://darshan-portfolio.vercel.app/sitemap.xml
+# Primary canonical sitemap
+Sitemap: https://darshan.indevs.in/sitemap.xml
