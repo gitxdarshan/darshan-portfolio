@@ -15,7 +15,6 @@ This site is the personal portfolio and project archive of Darshan More (`@gitxd
 - [Firebase-Based Chat Application](https://darshan.indevs.in/projects/firebase-chat-application): Web-based chat application powered by Firebase exploring backend integration, structured data management, and real-time messaging workflows.
 - [Niti Vahan – Robotics & Path Tracking](https://darshan.indevs.in/projects/niti-vahan-robotics-path-tracking): Robotics challenges involving Ackermann steering and autonomous path tracking for Niti Vahan/e-Yantra using Python, CoppeliaSim, and CSV trajectory analysis.
 - [Telegram SMS Forwarder](https://darshan.indevs.in/projects/telegram-sms-forwarder): Python automation workflow integrating SMS forwarding with the Telegram Bot API to relay mobile notifications to a Telegram chat.
-- [Laser-Cut Trophy & Personalized Keychain](https://darshan.indevs.in/projects/laser-cut-trophy-keychain): Engineering workshop fabrication project designing and building a personalized trophy and keychain using laser cutting, MDF, and 3D-printing workflows.
 - [QR-Based Security Guard Check-In System](https://darshan.indevs.in/projects/qr-security-guard-checkin): Digital verification and attendance system concept using QR codes and web-based logging workflows to simplify guard rounds.
 
 ## Technical Skills

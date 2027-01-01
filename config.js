@@ -176,7 +176,7 @@ window.PORTFOLIO_CONFIG = {
   ],
 
   /**
-   * 6 Featured Projects with full Case-Study Bottom Sheet metadata
+   * 5 Featured Projects with full Case-Study Bottom Sheet metadata
    */
   projects: [
     {
@@ -269,28 +269,6 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       id: 'PRJ-05',
-      slug: 'laser-cut-trophy-keychain',
-      category: 'HARDWARE',
-      categoryLabel: 'FABRICATION',
-      title: 'Laser-Cut Trophy & Personalized Keychain',
-      status: 'WORKSHOP',
-      summary:
-        'An engineering workshop build designing and fabricating a personalized trophy and keychain using laser cutting, MDF, and 3D-printing workflows.',
-      problem:
-        'Moving an idea from a flat digital sketch into a sturdy, accurately fitted physical artifact while respecting material thickness and kerf tolerances.',
-      howItWorks:
-        'Prepared vector geometry and layered design parts for MDF laser cutting, checked joints and cut tolerances during fabrication, and paired personalized details with 3D-printing workflows.',
-      learnings: [
-        'Accounting for laser kerf, MDF thickness, and assembly clearances early.',
-        'Translating digital CAD/vector files into clean fabrication-ready outputs.',
-        'Balancing structural durability with minimal visual design.',
-      ],
-      tags: ['Laser Cutting', 'MDF', '3D Printing'],
-      url: 'https://www.instagram.com/itzdarshann',
-      cta: 'Instagram',
-    },
-    {
-      id: 'PRJ-06',
       slug: 'qr-security-guard-checkin',
       category: 'WEB',
       categoryLabel: 'SYSTEM CONCEPT',

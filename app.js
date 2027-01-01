@@ -304,17 +304,6 @@
       '</svg>',
     'PRJ-05':
       '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
-      '<path d="M98 84H162V74H137V60L154 26H106L123 60V74H98V84Z" fill="#151816" stroke="#E89E3C" stroke-width="1.6"/>' +
-      '<path d="M106 26H154M130 60V74" stroke="rgba(235,232,224,0.28)" stroke-dasharray="3 3"/>' +
-      '<path d="M72 26V84M68 26H76M68 84H76" stroke="rgba(235,232,224,0.25)"/>' +
-      '<rect x="218" y="28" width="66" height="54" rx="14" fill="#151816" stroke="rgba(235,232,224,0.32)" stroke-width="1.4"/>' +
-      '<circle cx="235" cy="55" r="7" fill="#0C0E0D" stroke="#E89E3C" stroke-width="1.6"/>' +
-      '<rect x="250" y="47" width="22" height="4" rx="2" fill="#E89E3C"/>' +
-      '<rect x="250" y="57" width="16" height="4" rx="2" fill="rgba(235,232,224,0.35)"/>' +
-      '<circle cx="218" cy="55" r="14" stroke="#E89E3C" stroke-opacity="0.35" stroke-dasharray="3 3"/>' +
-      '</svg>',
-    'PRJ-06':
-      '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
       '<rect x="132" y="13" width="96" height="84" rx="8" fill="#151816" stroke="rgba(235,232,224,0.2)"/>' +
       '<rect x="144" y="24" width="22" height="22" rx="2" stroke="#EBE8E0" stroke-width="2.2"/>' +
       '<rect x="150" y="30" width="10" height="10" fill="#EBE8E0"/>' +
@@ -1023,7 +1012,7 @@
         appendTerm('  whoami       — profile summary');
         appendTerm('  email        — official university email');
         appendTerm('  education    — university & degree');
-        appendTerm('  projects     — all 6 featured projects');
+        appendTerm('  projects     — all 5 featured projects');
         appendTerm('  skills       — 6 technical skill domains');
         appendTerm('  ai           — AI & self-hosted infra exploration');
         appendTerm('  ventures     — Genisite & UniLoop');
