@@ -1,0 +1,42 @@
+# Darshan More
+
+> Second-year B.Tech Computer Science undergraduate at Vijaybhoomi University (India). Python developer exploring software engineering, backend development, databases, artificial intelligence, cybersecurity, ethical hacking, cloud/self-hosted infrastructure, and robotics.
+
+This site is the personal portfolio and project archive of Darshan More (`@gitxdarshan` on GitHub, `@zyreb` on Telegram). All listed details are factual and maintained directly by the author.
+
+## Core Pages
+
+- [Portfolio Home](https://darshan.indevs.in/): Overview, About Me, Technical Skills (6 domains), Featured Projects, AI & Infrastructure Exploration, Entrepreneurial Interests (Genisite, UniLoop), Currently Learning, Interactive Crypto Workbench, Command Shell, ATS Resume view, and Contact Links.
+- [XML Sitemap](https://darshan.indevs.in/sitemap.xml): Canonical list of all indexable URLs.
+
+## Featured Projects
+
+- [Online Retail Database Normalization](https://darshan.indevs.in/projects/online-retail-database-normalization): Academic relational database project using SQL and normalization principles to separate customer, product, and order tables and reduce redundancy.
+- [Firebase-Based Chat Application](https://darshan.indevs.in/projects/firebase-chat-application): Web-based chat application powered by Firebase exploring backend integration, structured data management, and real-time messaging workflows.
+- [Niti Vahan – Robotics & Path Tracking](https://darshan.indevs.in/projects/niti-vahan-robotics-path-tracking): Robotics challenges involving Ackermann steering and autonomous path tracking for Niti Vahan/e-Yantra using Python, CoppeliaSim, and CSV trajectory analysis.
+- [Telegram SMS Forwarder](https://darshan.indevs.in/projects/telegram-sms-forwarder): Python automation workflow integrating SMS forwarding with the Telegram Bot API to relay mobile notifications to a Telegram chat.
+- [Laser-Cut Trophy & Personalized Keychain](https://darshan.indevs.in/projects/laser-cut-trophy-keychain): Engineering workshop fabrication project designing and building a personalized trophy and keychain using laser cutting, MDF, and 3D-printing workflows.
+- [QR-Based Security Guard Check-In System](https://darshan.indevs.in/projects/qr-security-guard-checkin): Digital verification and attendance system concept using QR codes and web-based logging workflows to simplify guard rounds.
+
+## Technical Skills
+
+- **Programming & Development**: Python, SQL, Web Application Development, API Development & Integration, Backend Development Concepts, Automation & Scripting.
+- **Databases**: PostgreSQL, Firebase, Relational Database Design, Database Normalization, SQL Queries & Data Management.
+- **Dev Tools & Infrastructure**: Git & GitHub, Docker, Vercel, Replit, PM2, Linux & VPS Environments.
+- **Artificial Intelligence**: Google AI Studio, Gemini, Ollama, LocalAI, Azure AI Foundry, AI Model Integration, AI Agent Experimentation.
+- **Cybersecurity**: Ethical Hacking, Cybersecurity Research, Security Concepts & Experimentation, Technology & Infrastructure Exploration.
+- **Robotics & Hardware**: Raspberry Pi, CoppeliaSim, Robotics Simulation, Ackermann Steering Concepts, Path Tracking, IoT & Hardware Experimentation.
+
+## AI, Infrastructure & Entrepreneurial Interests
+
+- **AI & Self-Hosted Exploration**: Local AI models (Ollama, LocalAI), AI agent frameworks and Hermes Agent, Azure AI Foundry model endpoints, VPS deployments, Docker workflows, PM2 process management, Raspberry Pi self-hosted services and NAS infrastructure.
+- **Genisite**: Early-stage startup idea focused on web development and AI-powered digital solutions.
+- **UniLoop**: Early-stage product idea exploring technology solutions for university students and campus communities.
+
+## Official Profiles & Contact
+
+- **Email**: darshan.more@vijaybhoomi.edu.in
+- **GitHub**: https://github.com/gitxdarshan
+- **Telegram**: https://t.me/zyreb
+- **Instagram (Primary)**: https://www.instagram.com/itzdarshann
+- **Instagram (Alt)**: https://www.instagram.com/3.2.0.6

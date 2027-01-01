@@ -1,5 +1,110 @@
+# robots.txt for https://darshan.indevs.in/
+# Policy: Explicitly allow classic search engines, AI search/grounding bots,
+# user-triggered fetchers, and model-training crawlers for maximum discoverability
+# across ChatGPT, Google Gemini / AI Overviews, Claude, Perplexity, Copilot,
+# Apple Intelligence, Meta AI, DuckDuckGo, Mistral, Amazon/Alexa, and Common Crawl.
+
+# --- OpenAI (ChatGPT Search, Live User Fetch & Training) ---
+# Docs: https://developers.openai.com/api/docs/bots
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+# --- Google (Search, AI Overviews, AI Mode & Gemini Grounding/Training) ---
+# Docs: https://developers.google.com/crawling/docs/google-extended
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# --- Anthropic (Claude Search, Live User Fetch & Training) ---
+# Docs: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# --- Perplexity (Search Indexing & Live User Fetch) ---
+# Docs: https://docs.perplexity.ai/docs/resources/perplexity-crawlers
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# --- Microsoft (Bing Search & Copilot) ---
+User-agent: Bingbot
+Allow: /
+
+# --- Apple (Siri, Spotlight, Safari & Apple Intelligence) ---
+# Docs: https://support.apple.com/en-in/119829
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# --- Meta (Meta AI Search, Live Fetch, Training & Link Previews) ---
+# Docs: https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers
+User-agent: Meta-WebIndexer
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# --- DuckDuckGo (Search & AI-Assisted Answers) ---
+# Docs: https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+# --- Mistral AI (Search Indexing, Live User Fetch & Training) ---
+# Docs: https://docs.mistral.ai/robots
+User-agent: MistralAI-Index
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: MistralAI-Training
+Allow: /
+
+# --- Amazon / Alexa (Search, User Fetch & General Crawler) ---
+# Docs: https://developer.amazon.com/docs/amazonbot/amazonbot
+User-agent: Amzn-SearchBot
+Allow: /
+
+User-agent: Amzn-User
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+# --- Common Crawl (Open Web Corpus) ---
+User-agent: CCBot
+Allow: /
+
+# --- Default: Allow all other compliant crawlers (e.g. Brave, xAI, Yandex) ---
 User-agent: *
 Allow: /
 
-# Primary canonical sitemap
+# Canonical XML Sitemap
 Sitemap: https://darshan.indevs.in/sitemap.xml
