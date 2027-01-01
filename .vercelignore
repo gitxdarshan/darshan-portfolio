@@ -5,3 +5,4 @@ scripts
 README.md
 node_modules
 .env*
+.github

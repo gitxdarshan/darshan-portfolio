@@ -1,0 +1,45 @@
+name: IndexNow Ping
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-ping
+  cancel-in-progress: false
+
+jobs:
+  submit-indexnow:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event.deployment_status.state == 'success' &&
+        github.event.deployment.environment == 'Production'
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Wait for live edge & verify IndexNow key
+        run: |
+          sleep 15
+          curl -fsS --retry 3 --retry-delay 5 --retry-all-errors \
+            "https://darshan.indevs.in/231666adc1e8b5b1b28c88636d390fcc.txt" \
+            -o /dev/null
+          curl -fsS --retry 3 --retry-delay 5 --retry-all-errors \
+            "https://darshan.indevs.in/sitemap.xml" \
+            -o /dev/null
+
+      - name: Submit sitemap URLs to IndexNow
+        run: npm run indexnow
