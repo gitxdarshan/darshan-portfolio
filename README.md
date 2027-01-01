@@ -12,7 +12,7 @@ A tactile, **Android WebView–first** personal portfolio for **Darshan More** �
 - **Android WebView & PWA Ready** — thumb-friendly floating bottom dock, safe-area insets, zero horizontal overflow, installable `manifest.json`, and offline-capable Service Worker (`sw.js`).
 - **Interactive Redaction Manifesto** — tap hatched censor strips (or **Decrypt all**) to reveal highlights.
 - **Viewport Inspector (`HUD`)** — live environment/WebView, viewport, touch, and DPR telemetry overlay.
-- **Project Case-Study Bottom Sheet** — tap any of the 5 featured project cards (*Problem → How It Works → Tech Stack → Key Learnings*).
+- **Project Case-Study Bottom Sheet** — tap any of the 6 featured project cards (*Problem → How It Works → Tech Stack → Key Learnings*).
 - **Pocket Crypto Workbench** — 100% client-side **Base64 / Hex / ROT13 Codec**, **Shannon Entropy Meter & Token Generator**, and **Caesar Shift Wheel**.
 - **Embedded XSS-Safe Command Shell** — mobile-friendly quick command chips (`whoami`, `email`, `education`, `projects`, `skills`, `ai`, `ventures`, `learning`, `socials`, `nmap`, `theme`, `help`).
 - **Quick Command Palette (`CMD` / `Ctrl+K`)** — instant navigation, handle copying, and theme/HUD toggles.

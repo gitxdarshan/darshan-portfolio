@@ -176,11 +176,35 @@ window.PORTFOLIO_CONFIG = {
   ],
 
   /**
-   * 5 Featured Projects with full Case-Study Bottom Sheet metadata
+   * 6 Featured Projects with full Case-Study Bottom Sheet metadata
    */
   projects: [
     {
       id: 'PRJ-01',
+      slug: 'frameline',
+      category: 'WEB',
+      categoryLabel: 'FULL-STACK PWA',
+      title: 'Frameline — Movie & OTT Discovery',
+      status: 'LIVE',
+      summary:
+        'Editorial, Android-optimized Movie & Web Series Discovery and Personal Watchlist PWA for Indian and global cinema — live India OTT charts, inline trailers, SWR Express proxy, and Firebase Cloud Vault on Cloud Run.',
+      problem:
+        'Indian viewers switch across Netflix, Prime Video, JioHotstar, and regional platforms to find streaming availability, Hindi audio tracks, and episode tracking. Common APIs like themoviedb.org are also blocked on several Indian ISPs and expose API keys if called directly from the browser.',
+      howItWorks:
+        'Pairs a code-split React 18 + Vite 6 PWA frontend with a single Express 4 proxy on Google Cloud Run (Node.js 22, asia-southeast1). Server-side SWR caching (6h fresh / 24h stale) and inflight request deduplication protect RapidAPI, OMDb, and YouTube quotas while Firebase Auth + Firestore sync owner-isolated watchlists, episode progress, custom shareable lists (/?list=<id>), and watching stats.',
+      learnings: [
+        'Protecting third-party API quotas with Stale-While-Revalidate caching and inflight promise deduplication.',
+        'Building India-resilient API pipelines around globally reachable providers (avoiding ISP-blocked domains).',
+        'Enforcing owner-isolated Firestore rules alongside aggressive React.lazy + manualChunks code-splitting for 4G/5G Android.',
+      ],
+      tags: ['React 18', 'Express', 'Firebase', 'Cloud Run', 'PWA'],
+      url: 'https://frameline-cinema.cloud.run',
+      cta: 'Live Demo',
+      ctaLabel: 'Open Live App ↗',
+      repoUrl: 'https://github.com/gitxdarshan/frameline',
+    },
+    {
+      id: 'PRJ-02',
       slug: 'online-retail-database-normalization',
       category: 'DATABASE',
       categoryLabel: 'DATABASE DESIGN',
@@ -202,7 +226,7 @@ window.PORTFOLIO_CONFIG = {
       cta: 'GitHub',
     },
     {
-      id: 'PRJ-02',
+      id: 'PRJ-03',
       slug: 'firebase-chat-application',
       category: 'WEB',
       categoryLabel: 'WEB APP',
@@ -224,7 +248,7 @@ window.PORTFOLIO_CONFIG = {
       cta: 'GitHub',
     },
     {
-      id: 'PRJ-03',
+      id: 'PRJ-04',
       slug: 'niti-vahan-robotics-path-tracking',
       category: 'ROBOTICS',
       categoryLabel: 'ROBOTICS / E-YANTRA',
@@ -246,7 +270,7 @@ window.PORTFOLIO_CONFIG = {
       cta: 'GitHub',
     },
     {
-      id: 'PRJ-04',
+      id: 'PRJ-05',
       slug: 'telegram-sms-forwarder',
       category: 'AUTOMATION',
       categoryLabel: 'AUTOMATION',
@@ -268,7 +292,7 @@ window.PORTFOLIO_CONFIG = {
       cta: 'Telegram',
     },
     {
-      id: 'PRJ-05',
+      id: 'PRJ-06',
       slug: 'qr-security-guard-checkin',
       category: 'WEB',
       categoryLabel: 'SYSTEM CONCEPT',
