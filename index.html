@@ -25,7 +25,43 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://darshan-portfolio.vercel.app/" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Darshan More",
+    "alternateName": ["zyreb", "gitxdarshan"],
+    "jobTitle": "Computer Science Undergraduate · Python Developer · AI & Cybersecurity Enthusiast",
+    "email": "mailto:darshan.more@vijaybhoomi.edu.in",
+    "url": "https://darshan-portfolio.vercel.app/",
+    "image": "https://darshan-portfolio.vercel.app/assets/og-preview.jpg",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Vijaybhoomi University"
+    },
+    "knowsAbout": [
+      "Computer Science",
+      "Python",
+      "Cybersecurity",
+      "Ethical Hacking",
+      "Artificial Intelligence",
+      "Backend Development",
+      "PostgreSQL",
+      "Firebase",
+      "Docker",
+      "Robotics",
+      "CoppeliaSim"
+    ],
+    "sameAs": [
+      "https://github.com/gitxdarshan",
+      "https://t.me/zyreb",
+      "https://www.instagram.com/itzdarshann",
+      "https://www.instagram.com/3.2.0.6"
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="grain-layer" aria-hidden="true"></div>
@@ -222,12 +258,15 @@
                 <div class="note-label mono">CURRENTLY FOCUSED ON</div>
                 <p class="note-text note-text--tight" id="current-focus"></p>
               </div>
-              <div class="note-secret-wrap">
+              <div class="note-secret-wrap note-actions-row">
                 <button type="button" class="btn-ghost mono" id="toggle-secret-btn">
                   Decode philosophy
                 </button>
-                <p class="note-secret" id="secret-note" hidden></p>
+                <button type="button" class="btn-ghost btn-ghost--accent mono" id="open-resume-btn">
+                  Preview / Print CV
+                </button>
               </div>
+              <p class="note-secret" id="secret-note" hidden></p>
             </div>
           </aside>
         </div>
@@ -530,10 +569,46 @@
           <!-- Populated with authentic social logos from app.js -->
         </div>
 
+        <!-- Zero-Backend Quick Collaboration / Inquiry Composer -->
+        <div class="composer-card" id="inquiry-composer">
+          <div class="composer-head">
+            <div>
+              <div class="signal-card-k mono">QUICK INQUIRY</div>
+              <h3 class="composer-title">Start a Conversation</h3>
+              <p class="composer-sub">Pick a topic and draft a pre-filled Email or Telegram message — zero backend, instant handoff.</p>
+            </div>
+            <button type="button" class="btn-ghost mono" id="links-resume-btn">ATS CV View</button>
+          </div>
+
+          <div class="composer-topics mono" role="group" aria-label="Inquiry topic">
+            <button type="button" class="filter-btn is-active" data-topic="Internship">Internship</button>
+            <button type="button" class="filter-btn" data-topic="Project">Project</button>
+            <button type="button" class="filter-btn" data-topic="Genisite">Genisite</button>
+            <button type="button" class="filter-btn" data-topic="UniLoop">UniLoop</button>
+            <button type="button" class="filter-btn" data-topic="Collab">Collab</button>
+          </div>
+
+          <div class="composer-grid">
+            <label class="field">
+              <span class="field-label mono">YOUR NAME</span>
+              <input type="text" id="inq-name" class="field-input mono" placeholder="e.g. Aarav Shah" autocomplete="name" />
+            </label>
+            <label class="field">
+              <span class="field-label mono">MESSAGE</span>
+              <textarea id="inq-msg" class="field-area mono composer-area" rows="2" placeholder="Hey Darshan, wanted to connect about..."></textarea>
+            </label>
+          </div>
+
+          <div class="composer-actions">
+            <a href="mailto:darshan.more@vijaybhoomi.edu.in" class="btn btn-primary mono" id="inq-email-btn">Open Email Draft ↗</a>
+            <a href="https://t.me/zyreb" class="btn btn-secondary mono" id="inq-tg-btn" target="_blank" rel="noopener noreferrer">Send on Telegram ↗</a>
+          </div>
+        </div>
+
         <div class="signal-card-bar">
           <div>
             <div class="signal-card-k mono">ONE-TAP EXPORT</div>
-            <p class="signal-card-v">Copy Darshan&apos;s profile summary and all four verified social handles in one tap.</p>
+            <p class="signal-card-v">Copy Darshan&apos;s email and all four verified social handles in one tap.</p>
           </div>
           <button type="button" class="btn btn-primary mono" id="copy-all-socials">
             Copy Signal Card
@@ -632,6 +707,25 @@
       <div class="case-actions">
         <a href="#" class="btn btn-primary mono" id="case-open-link" target="_blank" rel="noopener noreferrer">Open Link ↗</a>
         <button type="button" class="btn btn-secondary mono" id="case-copy-btn">Copy Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-Tap Printable ATS Resume / CV Preview Modal -->
+  <div class="resume-backdrop" id="resume-backdrop" hidden>
+    <div class="resume-sheet" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+      <div class="case-head no-print">
+        <div class="case-meta mono" id="resume-modal-title">ATS RESUME · 1-PAGE PRINT VIEW</div>
+        <div class="resume-head-actions">
+          <button type="button" class="mini-btn mono" id="resume-copy-btn">COPY TEXT</button>
+          <button type="button" class="mini-btn mono resume-print-chip" id="resume-print-btn">PRINT / PDF</button>
+          <button type="button" class="mini-btn mono" id="resume-close-btn">CLOSE</button>
+        </div>
+      </div>
+      <div class="resume-scroll">
+        <article class="resume-paper" id="resume-paper">
+          <!-- Dynamically hydrated from config.js -->
+        </article>
       </div>
     </div>
   </div>

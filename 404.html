@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ops">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D0F0E" />
+  <meta name="robots" content="noindex" />
+  <title>404 — Route Not Found · Darshan More</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0f0e;
+      --surface: #151816;
+      --ink: #ebe8e0;
+      --muted: #92968c;
+      --rule: rgba(235, 232, 224, 0.14);
+      --accent: #e89e3c;
+      --accent-ink: #11100d;
+      --danger: #e5484d;
+      --ok: #3ddc84;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 18px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--rule);
+      background: #121513;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(235, 232, 224, 0.22);
+    }
+    .dots span:first-child { background: var(--danger); }
+    .body { padding: 28px 24px; }
+    .code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(38px, 11vw, 62px);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+    p {
+      margin: 0 0 20px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .log {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--rule);
+      background: #0a0c0b;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+    .err { color: var(--danger); }
+    .ok { color: var(--ok); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    a.btn {
+      flex: 1 1 150px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 9px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-secondary {
+      background: #0d0f0e;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="card" role="main">
+    <div class="bar">
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span>darshan-more://router</span>
+      <span>HTTP 404</span>
+    </div>
+    <div class="body">
+      <div class="code">ERR_ROUTE_NOT_FOUND</div>
+      <h1>Signal Lost.</h1>
+      <p>The requested endpoint doesn&apos;t exist in this dossier or has been moved.</p>
+      <div class="log">
+        <div>$ resolve --path current_route</div>
+        <div class="err">&times; 404 No matching resource found</div>
+        <div class="ok">&rsaquo; fallback ready: /index.html</div>
+      </div>
+      <div class="actions">
+        <a href="/" class="btn btn-primary">Back to Index</a>
+        <a href="/#projects" class="btn btn-secondary">View Projects</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

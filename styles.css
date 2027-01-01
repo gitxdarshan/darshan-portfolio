@@ -2610,3 +2610,496 @@ html[data-theme='paper'] .case-cover {
   letter-spacing: 0.12em;
   color: var(--ink-muted);
 }
+
+/* ==========================================================================
+   DESKTOP CURSOR SPOTLIGHT (Subtle Warm Amber Sheen — Touch-Disabled)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .archive-card,
+  .venture-card,
+  .social-card,
+  .intel-card,
+  .track-row {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .archive-card::before,
+  .venture-card::before,
+  .social-card::before,
+  .intel-card::before,
+  .track-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(232, 158, 60, 0.11),
+      transparent 65%
+    );
+    transition: opacity 0.28s ease;
+    z-index: 0;
+  }
+
+  html[data-theme='paper'] .archive-card::before,
+  html[data-theme='paper'] .venture-card::before,
+  html[data-theme='paper'] .social-card::before,
+  html[data-theme='paper'] .intel-card::before,
+  html[data-theme='paper'] .track-row::before {
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(196, 89, 26, 0.085),
+      transparent 65%
+    );
+  }
+
+  .archive-card:hover::before,
+  .venture-card:hover::before,
+  .social-card:hover::before,
+  .intel-card:hover::before,
+  .track-row:hover::before {
+    opacity: 1;
+  }
+
+  .archive-card > *,
+  .venture-card > *,
+  .social-card > *,
+  .intel-card > *,
+  .track-row > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* ==========================================================================
+   COLLAPSIBLE SKILL ACCORDIONS ON MOBILE (Desktop Remains Fully Expanded)
+   ========================================================================== */
+.track-head-btn {
+  display: contents;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.track-chevron {
+  display: none;
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.track-body-grid {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.28s var(--ease-out), opacity 0.24s ease;
+}
+
+.track-body-inner {
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .track-row {
+    display: block;
+    padding: 0;
+  }
+
+  .track-row:hover {
+    padding-left: 0;
+  }
+
+  .track-head-btn {
+    width: 100%;
+    min-height: 58px;
+    padding: 16px 12px;
+    display: grid;
+    grid-template-columns: 34px 1fr auto 22px;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: inherit;
+    text-align: left;
+  }
+
+  .track-head-btn .track-code {
+    padding-top: 0;
+  }
+
+  .track-head-btn .track-title {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  .track-count-pill {
+    font-size: 10px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--rule);
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .track-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .track-row.is-open .track-chevron {
+    transform: rotate(180deg);
+  }
+
+  .track-body-grid {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  .track-row.is-open .track-body-grid {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .track-body-inner {
+    padding: 0 12px 18px 56px;
+  }
+
+  .track-status-desktop {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .track-count-pill {
+    display: none;
+  }
+
+  .track-head-wrap {
+    display: contents;
+  }
+}
+
+/* About Card Dual Actions */
+.note-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-ghost--accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-ghost--accent:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ==========================================================================
+   QUICK COLLABORATION / INQUIRY COMPOSER
+   ========================================================================== */
+.composer-card {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.composer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.composer-title {
+  margin: 2px 0 4px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.composer-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.composer-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.composer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .composer-grid {
+    grid-template-columns: 0.75fr 1.25fr;
+    align-items: start;
+  }
+}
+
+.composer-area {
+  min-height: 48px;
+  resize: vertical;
+}
+
+.composer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.composer-actions .btn {
+  flex: 1 1 180px;
+  min-height: 44px;
+  font-size: 12.5px;
+}
+
+/* ==========================================================================
+   1-TAP ATS RESUME / CV PREVIEW MODAL & @media print STYLESHEET
+   ========================================================================== */
+.resume-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 170;
+  background: rgba(8, 10, 9, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.resume-backdrop[hidden] {
+  display: none;
+}
+
+.resume-sheet {
+  width: 100%;
+  max-width: 780px;
+  max-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.resume-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.resume-print-chip {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.resume-scroll {
+  overflow-y: auto;
+  padding: 18px;
+  background: var(--bg);
+  -webkit-overflow-scrolling: touch;
+}
+
+.resume-paper {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 26px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #141614;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  line-height: 1.48;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.cv-header {
+  border-bottom: 2px solid #141614;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.cv-name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111111;
+}
+
+.cv-role {
+  margin: 2px 0 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 10.5px;
+  color: #333333;
+}
+
+.cv-section {
+  margin-bottom: 12px;
+}
+
+.cv-sec-title {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #d4d4d4;
+  padding-bottom: 3px;
+  color: #111111;
+}
+
+.cv-item {
+  margin-bottom: 6px;
+}
+
+.cv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 11.5px;
+  color: #111111;
+}
+
+.cv-muted {
+  color: #4a4a4a;
+  font-weight: 400;
+  font-size: 10.8px;
+}
+
+.cv-skill-line {
+  margin: 2px 0;
+  font-size: 11px;
+  color: #222222;
+}
+
+.cv-ul {
+  margin: 3px 0 0;
+  padding-left: 16px;
+}
+
+.cv-ul li {
+  margin-bottom: 2px;
+  font-size: 11px;
+  color: #222222;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .grain-layer,
+  .scroll-rail,
+  .topbar,
+  #main-content,
+  .footer,
+  .dock,
+  .case-backdrop,
+  .palette-backdrop,
+  .toast,
+  .no-print {
+    display: none !important;
+  }
+
+  .resume-backdrop {
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+  }
+
+  .resume-sheet {
+    max-width: none !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .resume-scroll {
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .resume-paper {
+    max-width: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    font-size: 10.5pt !important;
+  }
+}
+
+/* Exact desktop placement for accordion-capable skill rows */
+@media (min-width: 768px) {
+  .track-row {
+    grid-template-columns: 52px 1fr auto;
+    grid-template-rows: auto auto;
+    row-gap: 6px;
+  }
+  .track-row .track-code {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .track-row .track-title {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  .track-row .track-status-desktop {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .track-row .track-body-grid {
+    grid-column: 2 / span 2;
+    grid-row: 2;
+  }
+}

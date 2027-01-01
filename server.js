@@ -19,6 +19,7 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
 
@@ -94,27 +95,28 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = path.extname(filePath).toLowerCase();
-  const targetPath = ALLOWED_EXTENSIONS.has(ext) ? filePath : path.join(ROOT, 'index.html');
+  const targetPath = ALLOWED_EXTENSIONS.has(ext) ? filePath : path.join(ROOT, '404.html');
   const targetExt = path.extname(targetPath).toLowerCase();
 
   fs.stat(targetPath, (err, stats) => {
     if (err || !stats.isFile()) {
-      const fallback = path.join(ROOT, 'index.html');
-      fs.readFile(fallback, (fbErr, data) => {
+      const notFound = path.join(ROOT, '404.html');
+      fs.readFile(notFound, (fbErr, data) => {
         if (fbErr) {
           res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
           res.end('Not Found');
           return;
         }
-        setSecurityHeaders(res, '.html');
-        res.writeHead(200, { 'Content-Type': MIME_TYPES['.html'] });
+        setSecurityHeaders(res, '.html', '404.html');
+        res.writeHead(404, { 'Content-Type': MIME_TYPES['.html'] });
         res.end(method === 'HEAD' ? undefined : data);
       });
       return;
     }
 
     setSecurityHeaders(res, targetExt, path.basename(targetPath));
-    res.writeHead(200, {
+    const statusCode = path.basename(targetPath) === '404.html' ? 404 : 200;
+    res.writeHead(statusCode, {
       'Content-Type': MIME_TYPES[targetExt] || 'application/octet-stream',
       'Content-Length': stats.size,
     });

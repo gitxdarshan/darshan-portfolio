@@ -192,23 +192,43 @@
   function hydrateSkills() {
     const ledger = $('#skills-ledger');
     ledger.textContent = '';
-    cfg.skillGroups.forEach((item) => {
-      const row = el('article', 'track-row');
+    cfg.skillGroups.forEach((item, idx) => {
+      const row = el('article', idx === 0 ? 'track-row is-open' : 'track-row');
       row.setAttribute('role', 'listitem');
+      row.id = `skill-row-${item.code}`;
+
+      const headBtn = el('button', 'track-head-btn');
+      headBtn.type = 'button';
+      headBtn.setAttribute('aria-expanded', String(idx === 0));
+      headBtn.setAttribute('aria-controls', `skill-body-${item.code}`);
 
       const code = el('div', 'track-code mono', item.code);
+      const title = el('h3', 'track-title', item.domain);
+      const countPill = el('span', 'track-count-pill mono', `${item.topics.length}`);
+      const chev = el('span', 'track-chevron mono', '⌄');
+      chev.setAttribute('aria-hidden', 'true');
+      headBtn.append(code, title, countPill, chev);
 
-      const main = el('div', 'track-main');
-      main.appendChild(el('h3', 'track-title', item.domain));
-      main.appendChild(el('p', 'track-summary', item.summary));
+      const bodyGrid = el('div', 'track-body-grid');
+      bodyGrid.id = `skill-body-${item.code}`;
+      const bodyInner = el('div', 'track-body-inner');
+      bodyInner.appendChild(el('p', 'track-summary', item.summary));
 
       const topics = el('div', 'topic-list');
       item.topics.forEach((t) => topics.appendChild(el('span', 'topic-tag mono', t)));
-      main.appendChild(topics);
+      bodyInner.appendChild(topics);
+      bodyGrid.appendChild(bodyInner);
 
-      const status = el('div', 'track-status mono', item.status);
+      const status = el('div', 'track-status track-status-desktop mono', item.status);
 
-      row.append(code, main, status);
+      headBtn.addEventListener('click', () => {
+        if (window.innerWidth >= 768) return;
+        const open = row.classList.toggle('is-open');
+        headBtn.setAttribute('aria-expanded', String(open));
+        safeVibrate(8);
+      });
+
+      row.append(headBtn, bodyGrid, status);
       ledger.appendChild(row);
     });
   }
@@ -1093,6 +1113,12 @@
         appendTerm('Viewport inspector toggled.', 'term-line--ok');
         break;
 
+      case 'resume':
+      case 'cv':
+        openResume();
+        appendTerm('Opened ATS Resume / Print View.', 'term-line--ok');
+        break;
+
       case 'ping':
         appendTerm(`PONG from Darshan More (${cfg.identity.email})`, 'term-line--ok');
         break;
@@ -1127,6 +1153,8 @@
       { label: 'AI, Infra & Ventures', tag: 'NAV', action: () => (location.hash = '#explore') },
       { label: 'Open Crypto Workbench', tag: 'NAV', action: () => (location.hash = '#lab') },
       { label: 'Open Command Shell', tag: 'NAV', action: () => { location.hash = '#shell'; setTimeout(() => termInput.focus(), 260); } },
+      { label: 'Preview / Print ATS CV', tag: 'CV', action: openResume },
+      { label: 'Quick Inquiry Composer', tag: 'MAIL', action: () => (location.hash = '#inquiry-composer') },
       { label: 'Send Email to Darshan', tag: 'MAIL', action: () => { window.location.href = `mailto:${cfg.identity.email}`; } },
       { label: `Copy Email (${cfg.identity.email})`, tag: 'COPY', action: () => copyText(cfg.identity.email, 'Email') },
       { label: 'Copy Telegram @zyreb', tag: 'COPY', action: () => copyText('@zyreb', 'Telegram') },
@@ -1202,6 +1230,177 @@
   }
 
   /* ------------------------------------------------------------------------
+     9B. Desktop Cursor Spotlight, ATS Printable CV & Quick Inquiry Composer
+  ------------------------------------------------------------------------ */
+  function setupCursorSpotlight() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const card = e.target.closest('.archive-card, .venture-card, .social-card, .intel-card, .track-row');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+      },
+      { passive: true }
+    );
+  }
+
+  function hydrateResume() {
+    const paper = $('#resume-paper');
+    if (!paper) return;
+    paper.textContent = '';
+
+    // Header
+    const hdr = el('header', 'cv-header');
+    hdr.appendChild(el('h1', 'cv-name', cfg.identity.name));
+    hdr.appendChild(el('p', 'cv-role', cfg.identity.roleLine));
+    const contact = el('div', 'cv-contact');
+    contact.append(
+      el('span', '', cfg.identity.educationShort),
+      el('span', '', cfg.identity.email),
+      el('span', '', 'github.com/gitxdarshan'),
+      el('span', '', 't.me/zyreb')
+    );
+    hdr.appendChild(contact);
+    paper.appendChild(hdr);
+
+    // Summary
+    const secSum = el('section', 'cv-section');
+    secSum.appendChild(el('h2', 'cv-sec-title', 'Summary'));
+    secSum.appendChild(el('p', 'cv-skill-line', cfg.identity.shortBio));
+    secSum.appendChild(el('p', 'cv-skill-line', `Focus: ${cfg.identity.focusLine}`));
+    paper.appendChild(secSum);
+
+    // Technical Skills
+    const secSk = el('section', 'cv-section');
+    secSk.appendChild(el('h2', 'cv-sec-title', 'Technical Skills'));
+    cfg.skillGroups.forEach((sg) => {
+      const p = el('p', 'cv-skill-line');
+      const strong = el('strong', '', `${sg.domain}: `);
+      p.append(strong, document.createTextNode(sg.topics.join(', ')));
+      secSk.appendChild(p);
+    });
+    paper.appendChild(secSk);
+
+    // Featured Projects
+    const secPr = el('section', 'cv-section');
+    secPr.appendChild(el('h2', 'cv-sec-title', 'Featured Projects'));
+    cfg.projects.forEach((proj) => {
+      const item = el('div', 'cv-item');
+      const row = el('div', 'cv-row');
+      row.append(
+        el('span', '', `${proj.title}`),
+        el('span', 'cv-muted', proj.tags.slice(0, 3).join(' · '))
+      );
+      item.append(row, el('p', 'cv-skill-line', proj.summary));
+      secPr.appendChild(item);
+    });
+    paper.appendChild(secPr);
+
+    // AI & Infra Exploration
+    const secAi = el('section', 'cv-section');
+    secAi.appendChild(el('h2', 'cv-sec-title', 'AI & Infrastructure Exploration'));
+    const ul = el('ul', 'cv-ul');
+    cfg.aiInfraExploration.forEach((line) => ul.appendChild(el('li', '', line)));
+    secAi.appendChild(ul);
+    paper.appendChild(secAi);
+
+    // Entrepreneurial Interests
+    const secVen = el('section', 'cv-section');
+    secVen.appendChild(el('h2', 'cv-sec-title', 'Entrepreneurial Interests'));
+    cfg.ventures.forEach((v) => {
+      const p = el('p', 'cv-skill-line');
+      p.append(el('strong', '', `${v.name}: `), document.createTextNode(v.description));
+      secVen.appendChild(p);
+    });
+    paper.appendChild(secVen);
+  }
+
+  function buildPlainTextResume() {
+    return [
+      cfg.identity.name,
+      cfg.identity.roleLine,
+      `${cfg.identity.educationShort} | ${cfg.identity.email}`,
+      'GitHub: https://github.com/gitxdarshan | Telegram: @zyreb',
+      '',
+      'SUMMARY',
+      cfg.identity.shortBio,
+      '',
+      'TECHNICAL SKILLS',
+      ...cfg.skillGroups.map((sg) => `- ${sg.domain}: ${sg.topics.join(', ')}`),
+      '',
+      'FEATURED PROJECTS',
+      ...cfg.projects.map((p) => `- ${p.title} (${p.tags.join(', ')}): ${p.summary}`),
+      '',
+      'AI & INFRASTRUCTURE EXPLORATION',
+      ...cfg.aiInfraExploration.map((x) => `- ${x}`),
+      '',
+      'ENTREPRENEURIAL INTERESTS',
+      ...cfg.ventures.map((v) => `- ${v.name}: ${v.description}`),
+    ].join('\n');
+  }
+
+  function openResume() {
+    hydrateResume();
+    $('#resume-backdrop').hidden = false;
+    document.body.style.overflow = 'hidden';
+    safeVibrate(10);
+  }
+
+  function closeResume() {
+    $('#resume-backdrop').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function setupInquiryComposer() {
+    let activeTopic = 'Internship';
+    const nameInput = $('#inq-name');
+    const msgInput = $('#inq-msg');
+    const emailBtn = $('#inq-email-btn');
+    const tgBtn = $('#inq-tg-btn');
+    if (!emailBtn || !tgBtn) return;
+
+    function buildDraft() {
+      const sender = (nameInput.value || '').trim();
+      const bodyMsg = (msgInput.value || '').trim();
+      const subject = `[${activeTopic}] Connecting with Darshan${sender ? ` — ${sender}` : ''}`;
+      const body = [
+        'Hi Darshan,',
+        '',
+        bodyMsg || `I'd love to connect regarding ${activeTopic}.`,
+        '',
+        sender ? `Best,\n${sender}` : 'Best regards,',
+      ].join('\n');
+      return { subject, body };
+    }
+
+    function syncLinks() {
+      const { subject, body } = buildDraft();
+      emailBtn.href = `mailto:${cfg.identity.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      tgBtn.href = `https://t.me/zyreb?text=${encodeURIComponent(`${subject}\n\n${body}`)}`;
+    }
+
+    $$('[data-topic]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTopic = btn.dataset.topic;
+        $$('[data-topic]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        syncLinks();
+        safeVibrate(8);
+      });
+    });
+
+    nameInput.addEventListener('input', syncLinks);
+    msgInput.addEventListener('input', syncLinks);
+    tgBtn.addEventListener('click', () => {
+      const { subject, body } = buildDraft();
+      copyText(`${subject}\n\n${body}`, 'Draft copied');
+    });
+    syncLinks();
+  }
+
+  /* ------------------------------------------------------------------------
      10. Wire Events & Boot
   ------------------------------------------------------------------------ */
   function init() {
@@ -1217,6 +1416,7 @@
     hydrateProjects();
     hydrateExploration();
     hydrateSocials();
+    hydrateResume();
     updateRedactionStatus();
     runScramble($('#hero-title'));
     updateClock();
@@ -1226,6 +1426,8 @@
     setupScrollSpy();
     setupScrollReveals();
     setupCaseSwipe();
+    setupCursorSpotlight();
+    setupInquiryComposer();
     updateCodec();
     updateEntropy();
     updateCaesar();
@@ -1237,6 +1439,20 @@
       updateHudMetrics();
       updateScrollRail();
       positionDockIndicator();
+    });
+
+    // Resume modal events
+    $('#open-resume-btn').addEventListener('click', openResume);
+    $('#links-resume-btn').addEventListener('click', openResume);
+    $('#resume-close-btn').addEventListener('click', closeResume);
+    $('#resume-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'resume-backdrop') closeResume();
+    });
+    $('#resume-print-btn').addEventListener('click', () => {
+      window.print();
+    });
+    $('#resume-copy-btn').addEventListener('click', () => {
+      copyText(buildPlainTextResume(), 'ATS CV copied');
     });
 
     // Case study sheet events
@@ -1267,7 +1483,8 @@
         if ($('#palette-backdrop').hidden) openPalette();
         else closePalette();
       } else if (e.key === 'Escape') {
-        if (!$('#case-backdrop').hidden) closeCaseStudy();
+        if (!$('#resume-backdrop').hidden) closeResume();
+        else if (!$('#case-backdrop').hidden) closeCaseStudy();
         else if (!$('#palette-backdrop').hidden) closePalette();
       } else if (!$('#case-backdrop').hidden) {
         if (e.key === 'ArrowRight') stepCaseStudy(1);
