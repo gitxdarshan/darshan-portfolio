@@ -262,6 +262,32 @@
       '</svg>',
     'PRJ-02':
       '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
+      '<rect x="26" y="14" width="308" height="82" rx="8" fill="#151816" stroke="rgba(235,232,224,0.22)"/>' +
+      '<path d="M40 34H320M40 55H320M40 76H320" stroke="rgba(235,232,224,0.08)" stroke-dasharray="3 4"/>' +
+      '<path d="M44 74L84 66L122 58L160 63L198 44L236 49L274 32L314 27" stroke="#E89E3C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<line x1="64" y1="61" x2="64" y2="83" stroke="rgba(235,232,224,0.45)" stroke-width="1.5"/>' +
+      '<rect x="59" y="66" width="10" height="11" rx="1.5" fill="#EBE8E0" fill-opacity="0.7"/>' +
+      '<line x1="94" y1="56" x2="94" y2="79" stroke="#E89E3C" stroke-width="1.5"/>' +
+      '<rect x="89" y="61" width="10" height="12" rx="1.5" fill="#E89E3C"/>' +
+      '<line x1="124" y1="48" x2="124" y2="70" stroke="rgba(235,232,224,0.45)" stroke-width="1.5"/>' +
+      '<rect x="119" y="54" width="10" height="10" rx="1.5" fill="#1C201D" stroke="rgba(235,232,224,0.65)"/>' +
+      '<line x1="154" y1="50" x2="154" y2="76" stroke="#E89E3C" stroke-width="1.5"/>' +
+      '<rect x="149" y="56" width="10" height="13" rx="1.5" fill="#E89E3C"/>' +
+      '<line x1="184" y1="36" x2="184" y2="62" stroke="#3DDC84" stroke-width="1.5"/>' +
+      '<rect x="179" y="42" width="10" height="14" rx="1.5" fill="#3DDC84"/>' +
+      '<line x1="214" y1="38" x2="214" y2="60" stroke="#E89E3C" stroke-width="1.5"/>' +
+      '<rect x="209" y="43" width="10" height="10" rx="1.5" fill="#1C201D" stroke="#E89E3C"/>' +
+      '<line x1="244" y1="30" x2="244" y2="54" stroke="#3DDC84" stroke-width="1.5"/>' +
+      '<rect x="239" y="36" width="10" height="12" rx="1.5" fill="#3DDC84"/>' +
+      '<line x1="274" y1="22" x2="274" y2="48" stroke="#3DDC84" stroke-width="1.5"/>' +
+      '<rect x="269" y="27" width="10" height="14" rx="1.5" fill="#3DDC84"/>' +
+      '<line x1="304" y1="20" x2="304" y2="40" stroke="#E89E3C" stroke-width="1.5"/>' +
+      '<rect x="299" y="24" width="10" height="9" rx="1.5" fill="#E89E3C"/>' +
+      '<circle cx="314" cy="27" r="3.5" fill="#3DDC84"/>' +
+      '<circle cx="314" cy="27" r="7" stroke="#3DDC84" stroke-opacity="0.35"/>' +
+      '</svg>',
+    'PRJ-03':
+      '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
       '<rect x="18" y="20" width="90" height="70" rx="6" fill="#151816" stroke="rgba(235,232,224,0.22)"/>' +
       '<path d="M18 39H108" stroke="rgba(235,232,224,0.16)"/>' +
       '<rect x="28" y="27" width="38" height="5" rx="2" fill="#E89E3C"/>' +
@@ -282,7 +308,7 @@
       '<path d="M108 55H135M225 55H252" stroke="#E89E3C" stroke-width="1.5" stroke-dasharray="3 3"/>' +
       '<circle cx="108" cy="55" r="3" fill="#E89E3C"/><circle cx="252" cy="55" r="3" fill="#E89E3C"/>' +
       '</svg>',
-    'PRJ-03':
+    'PRJ-04':
       '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
       '<circle cx="62" cy="55" r="22" fill="#151816" stroke="rgba(235,232,224,0.24)"/>' +
       '<circle cx="62" cy="55" r="6" fill="#EBE8E0"/>' +
@@ -297,7 +323,7 @@
       '<rect x="224" y="75" width="28" height="3.5" rx="1.5" fill="#E89E3C"/>' +
       '<circle cx="180" cy="55" r="40" stroke="#E89E3C" stroke-opacity="0.14"/>' +
       '</svg>',
-    'PRJ-04':
+    'PRJ-05':
       '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
       '<path d="M26 84C90 84 115 24 185 24C255 24 275 82 334 70" stroke="rgba(235,232,224,0.28)" stroke-width="2" stroke-dasharray="6 6"/>' +
       '<path d="M26 84C90 84 115 24 185 24C208 24 226 36 242 50" stroke="#E89E3C" stroke-width="2.5" stroke-linecap="round"/>' +
@@ -312,7 +338,7 @@
       '<circle cx="26" cy="84" r="3.5" fill="#3DDC84"/>' +
       '<circle cx="334" cy="70" r="3.5" stroke="#EBE8E0" stroke-opacity="0.45" stroke-width="1.5"/>' +
       '</svg>',
-    'PRJ-05':
+    'PRJ-06':
       '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
       '<rect x="44" y="20" width="46" height="70" rx="8" fill="#151816" stroke="rgba(235,232,224,0.28)"/>' +
       '<rect x="54" y="32" width="26" height="4" rx="2" fill="#EBE8E0" fill-opacity="0.6"/>' +
@@ -324,7 +350,7 @@
       '<circle cx="288" cy="55" r="24" fill="#26A5E4"/>' +
       '<path d="M299.5 45.2L295.4 64.6C295.1 66 294.3 66.3 293.1 65.7L286.8 61L283.8 64C283.5 64.3 283.2 64.6 282.5 64.6L283 58.2L294.6 47.6C295.1 47.1 294.5 46.9 293.8 47.4L279.4 56.4L273.2 54.5C271.9 54.1 271.9 53.2 273.5 52.5L297.7 43.2C298.8 42.8 299.8 43.5 299.5 45.2Z" fill="#FFFFFF"/>' +
       '</svg>',
-    'PRJ-06':
+    'PRJ-07':
       '<svg viewBox="0 0 360 110" fill="none" aria-hidden="true">' +
       '<rect x="132" y="13" width="96" height="84" rx="8" fill="#151816" stroke="rgba(235,232,224,0.2)"/>' +
       '<rect x="144" y="24" width="22" height="22" rx="2" stroke="#EBE8E0" stroke-width="2.2"/>' +
@@ -1034,7 +1060,7 @@
         appendTerm('  whoami       — profile summary');
         appendTerm('  email        — official university email');
         appendTerm('  education    — university & degree');
-        appendTerm('  projects     — all 6 featured projects');
+        appendTerm('  projects     — all 7 featured projects');
         appendTerm('  skills       — 6 technical skill domains');
         appendTerm('  ai           — AI & self-hosted infra exploration');
         appendTerm('  ventures     — Genisite & UniLoop');

@@ -176,7 +176,7 @@ window.PORTFOLIO_CONFIG = {
   ],
 
   /**
-   * 6 Featured Projects with full Case-Study Bottom Sheet metadata
+   * 7 Featured Projects with full Case-Study Bottom Sheet metadata
    */
   projects: [
     {
@@ -205,6 +205,29 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       id: 'PRJ-02',
+      slug: 'pulsetrade',
+      category: 'WEB',
+      categoryLabel: 'FINTECH TERMINAL PWA',
+      title: 'PulseTrade — Live Stocks & Signals Terminal',
+      status: 'LIVE',
+      summary:
+        'Real-time multi-market trading terminal and installable PWA covering NSE/BSE, US (NASDAQ/NYSE), and 24/7 crypto — TradingView charts, SSE streaming, 4-strategy backtesting, Hinglish/English voice commands, and Firebase alerts.',
+      problem:
+        'Tracking Indian (NSE/BSE), US, and crypto markets with clean multi-timeframe confluence, strategy backtesting, and instant alerts usually requires multiple broker apps, paid API keys, or ad-heavy screeners.',
+      howItWorks:
+        'Combines a Vanilla ES2022 + Vite 6 PWA frontend with an Express 5 server on Google Cloud Run. A zero-API-key pipeline aggregates live quotes, candles, screeners, and RSS news with failover, deduplication, and snapshot caching, streams live refreshes via SSE (/api/stream), runs 4 client-side backtest strategies, and syncs owner-scoped alerts/watchlists via Firebase Auth + Firestore.',
+      learnings: [
+        'Tuning Server-Sent Events (SSE) with graceful stream recycling and failover caching for serverless Cloud Run runtimes.',
+        'Implementing client-side technical analysis (EMA/SMA, MACD, RSI, confluence) and 4-strategy equity curve backtesting.',
+        'Designing bilingual Hinglish/English Spotlight command parsing alongside strict owner-scoped Firestore rules.',
+      ],
+      tags: ['Express 5', 'SSE', 'TradingView', 'Firebase', 'Cloud Run'],
+      url: 'https://pulsetrade.cloud.run',
+      cta: 'Live Demo',
+      ctaLabel: 'Open Live App ↗',
+    },
+    {
+      id: 'PRJ-03',
       slug: 'online-retail-database-normalization',
       category: 'DATABASE',
       categoryLabel: 'DATABASE DESIGN',
@@ -226,7 +249,7 @@ window.PORTFOLIO_CONFIG = {
       cta: 'GitHub',
     },
     {
-      id: 'PRJ-03',
+      id: 'PRJ-04',
       slug: 'firebase-chat-application',
       category: 'WEB',
       categoryLabel: 'WEB APP',
@@ -248,7 +271,7 @@ window.PORTFOLIO_CONFIG = {
       cta: 'GitHub',
     },
     {
-      id: 'PRJ-04',
+      id: 'PRJ-05',
       slug: 'niti-vahan-robotics-path-tracking',
       category: 'ROBOTICS',
       categoryLabel: 'ROBOTICS / E-YANTRA',
@@ -270,7 +293,7 @@ window.PORTFOLIO_CONFIG = {
       cta: 'GitHub',
     },
     {
-      id: 'PRJ-05',
+      id: 'PRJ-06',
       slug: 'telegram-sms-forwarder',
       category: 'AUTOMATION',
       categoryLabel: 'AUTOMATION',
@@ -292,7 +315,7 @@ window.PORTFOLIO_CONFIG = {
       cta: 'Telegram',
     },
     {
-      id: 'PRJ-06',
+      id: 'PRJ-07',
       slug: 'qr-security-guard-checkin',
       category: 'WEB',
       categoryLabel: 'SYSTEM CONCEPT',
