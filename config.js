@@ -225,6 +225,7 @@ window.PORTFOLIO_CONFIG = {
       url: 'https://pulsetrade.cloud.run',
       cta: 'Live Demo',
       ctaLabel: 'Open Live App ↗',
+      repoUrl: 'https://github.com/gitxdarshan/pulsetrade',
     },
     {
       id: 'PRJ-03',
